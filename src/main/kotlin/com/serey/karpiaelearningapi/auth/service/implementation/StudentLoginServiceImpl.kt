@@ -4,6 +4,7 @@ import com.serey.karpiaelearningapi.auth.dto.request.StudentLoginRequest
 import com.serey.karpiaelearningapi.auth.dto.response.StudentLoginResponse
 import com.serey.karpiaelearningapi.auth.security.JwtProperties
 import com.serey.karpiaelearningapi.auth.security.JwtService
+import com.serey.karpiaelearningapi.auth.service.RefreshTokenService
 import com.serey.karpiaelearningapi.auth.service.StudentLoginService
 import com.serey.karpiaelearningapi.role.repository.RoleRepository
 import com.serey.karpiaelearningapi.shared.exception.AuthenticationException
@@ -26,10 +27,11 @@ class StudentLoginServiceImpl(
     private val userRoleRepository: UserRoleRepository,
     private val passwordEncoder: PasswordEncoder,
     private val jwtService: JwtService,
-    private val jwtProperties: JwtProperties
+    private val jwtProperties: JwtProperties,
+    private val refreshTokenService: RefreshTokenService,
 ): StudentLoginService {
 
-    @Transactional(readOnly = true)
+    @Transactional
     override fun studentLogin(
         request: StudentLoginRequest
     ): StudentLoginResponse {
@@ -71,6 +73,7 @@ class StudentLoginServiceImpl(
             email = user.email,
             roles = listOf("STUDENT")
         )
+        val refreshToken = refreshTokenService.createRefreshToken(user)
 
         return StudentLoginResponse(
             userId = requireNotNull(user.id),
@@ -82,6 +85,7 @@ class StudentLoginServiceImpl(
             phoneNumber = student.phoneNumber,
             message = "Student login successful!",
             accessToken = accessToken,
+            refreshToken = refreshToken,
             tokenType = "Bearer",
             expiresIn = jwtProperties.accessTokenExpiration
         )

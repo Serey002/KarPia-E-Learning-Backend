@@ -10,6 +10,7 @@ data class AdminLoginResponse(
     val phoneNumber: String? = null,
     val message : String,
     val accessToken: String,
+    val refreshToken: String,
     val tokenType: String = "Bearer",
     val expiresIn: Long
 )
