@@ -1,0 +1,24 @@
+package com.serey.karpiaelearningapi.auth.security
+
+import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.Positive
+import org.springframework.boot.context.properties.ConfigurationProperties
+import org.springframework.stereotype.Component
+import org.springframework.validation.annotation.Validated
+
+@Component
+@ConfigurationProperties(prefix = "spring.security.jwt")
+@Validated
+class JwtProperties {
+    @field:NotBlank
+    lateinit var secret: String
+
+    @field:NotBlank
+    lateinit var issuer: String
+
+    @field:Positive
+    var accessTokenExpiration: Long = 1800000
+
+    @field:Positive
+    var refreshTokenExpiration: Long = 604800000
+}

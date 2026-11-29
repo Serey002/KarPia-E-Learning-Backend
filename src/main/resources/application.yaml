@@ -15,7 +15,8 @@ spring:
 
   security:
     jwt:
-      secret: rrDkciMO9SRgCyIZckHAu0Cw28H4tbmIx3TctOL1E3U=
-      expiration: 1800000
-      refresh_expiration: 604800000
+      secret: ${SECURITY_JWT_SECRET}
+      issuer: karpia-api
+      access-token-expiration: 1800000
+      refresh-token-expiration: 604800000
 

@@ -62,4 +62,5 @@ class AuthController(
                 response
             )
     }
+
 }

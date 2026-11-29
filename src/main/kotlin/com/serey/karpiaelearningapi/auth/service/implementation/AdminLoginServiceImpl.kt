@@ -2,6 +2,8 @@ package com.serey.karpiaelearningapi.auth.service.implementation
 
 import com.serey.karpiaelearningapi.auth.dto.request.AdminLoginRequest
 import com.serey.karpiaelearningapi.auth.dto.response.AdminLoginResponse
+import com.serey.karpiaelearningapi.auth.security.JwtProperties
+import com.serey.karpiaelearningapi.auth.security.JwtService
 import com.serey.karpiaelearningapi.auth.service.AdminLoginService
 import com.serey.karpiaelearningapi.role.repository.RoleRepository
 import com.serey.karpiaelearningapi.shared.exception.AuthenticationException
@@ -20,10 +22,12 @@ class AdminLoginServiceImpl(
     private val adminRepository: AdminRepository,
     private val roleRepository: RoleRepository,
     private val userRoleRepository: UserRoleRepository,
-    private val passwordEncoder: PasswordEncoder
+    private val passwordEncoder: PasswordEncoder,
+    private val jwtService: JwtService,
+    private val jwtProperties: JwtProperties
 ): AdminLoginService {
 
-    @Transactional
+    @Transactional(readOnly = true)
     override fun adminLogin(
         request: AdminLoginRequest
     ): AdminLoginResponse {
@@ -35,7 +39,7 @@ class AdminLoginServiceImpl(
 
         if (!user.active) {
             throw ForbiddenException(
-                "Account is not active!"
+                "User is not active!"
             )
         }
 
@@ -67,6 +71,12 @@ class AdminLoginServiceImpl(
                 )
             }
 
+        val accessToken = jwtService.generateToken(
+            userId = requireNotNull(user.id),
+            email = user.email,
+            roles = listOf("ADMIN")
+        )
+
         return AdminLoginResponse(
             userId = requireNotNull(user.id),
             adminId = requireNotNull(admin.id),
@@ -75,7 +85,10 @@ class AdminLoginServiceImpl(
             firstName = admin.firstName,
             lastName = admin.lastName,
             phoneNumber = admin.phoneNumber,
-            message = "Admin login successfully!"
+            message = "Admin login successfully!",
+            accessToken = accessToken,
+            tokenType = "Bearer",
+            expiresIn = jwtProperties.accessTokenExpiration
         )
     }
 }

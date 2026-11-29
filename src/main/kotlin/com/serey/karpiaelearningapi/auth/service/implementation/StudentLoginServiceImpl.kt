@@ -2,6 +2,8 @@ package com.serey.karpiaelearningapi.auth.service.implementation
 
 import com.serey.karpiaelearningapi.auth.dto.request.StudentLoginRequest
 import com.serey.karpiaelearningapi.auth.dto.response.StudentLoginResponse
+import com.serey.karpiaelearningapi.auth.security.JwtProperties
+import com.serey.karpiaelearningapi.auth.security.JwtService
 import com.serey.karpiaelearningapi.auth.service.StudentLoginService
 import com.serey.karpiaelearningapi.role.repository.RoleRepository
 import com.serey.karpiaelearningapi.shared.exception.AuthenticationException
@@ -10,6 +12,8 @@ import com.serey.karpiaelearningapi.shared.exception.ResourceNotFoundException
 import com.serey.karpiaelearningapi.user.repository.StudentRepository
 import com.serey.karpiaelearningapi.user.repository.UserRepository
 import com.serey.karpiaelearningapi.user.repository.UserRoleRepository
+import jdk.internal.joptsimple.internal.Messages.message
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -20,10 +24,12 @@ class StudentLoginServiceImpl(
     private val studentRepository: StudentRepository,
     private val roleRepository: RoleRepository,
     private val userRoleRepository: UserRoleRepository,
-    private val passwordEncoder: PasswordEncoder
+    private val passwordEncoder: PasswordEncoder,
+    private val jwtService: JwtService,
+    private val jwtProperties: JwtProperties
 ): StudentLoginService {
 
-    @Transactional
+    @Transactional(readOnly = true)
     override fun studentLogin(
         request: StudentLoginRequest
     ): StudentLoginResponse {
@@ -60,6 +66,12 @@ class StudentLoginServiceImpl(
                 ResourceNotFoundException("User not found!")
             }
 
+        val accessToken = jwtService.generateToken(
+            userId = requireNotNull(user.id),
+            email = user.email,
+            roles = listOf("STUDENT")
+        )
+
         return StudentLoginResponse(
             userId = requireNotNull(user.id),
             studentId = requireNotNull(student.id),
@@ -68,7 +80,10 @@ class StudentLoginServiceImpl(
             firstName = student.firstName,
             lastName = student.lastName,
             phoneNumber = student.phoneNumber,
-            message = "User login successful."
+            message = "Student login successful!",
+            accessToken = accessToken,
+            tokenType = "Bearer",
+            expiresIn = jwtProperties.accessTokenExpiration
         )
     }
 }

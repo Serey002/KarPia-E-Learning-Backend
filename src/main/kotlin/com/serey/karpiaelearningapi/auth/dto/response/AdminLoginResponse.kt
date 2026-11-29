@@ -8,5 +8,8 @@ data class AdminLoginResponse(
     val firstName: String,
     val lastName: String,
     val phoneNumber: String? = null,
-    val message : String
+    val message : String,
+    val accessToken: String,
+    val tokenType: String = "Bearer",
+    val expiresIn: Long
 )

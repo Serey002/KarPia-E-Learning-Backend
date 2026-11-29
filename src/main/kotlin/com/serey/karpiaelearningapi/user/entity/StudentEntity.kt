@@ -29,8 +29,8 @@ class StudentEntity(
     var firstName: String,
     @Column(name = "last_name", nullable = false, length = 100)
     var lastName: String,
-    @Column(name = "phone_number", unique = true, length = 30)
-    var phoneNumber: String? = null,
+    @Column(name = "phone_number", unique = true, length = 30, nullable = false)
+    var phoneNumber: String,
     @Column(name = "created_at", nullable = false)
     var createdAt: LocalDateTime = LocalDateTime.now(),
     @Column(name = "updated_at", nullable = false)

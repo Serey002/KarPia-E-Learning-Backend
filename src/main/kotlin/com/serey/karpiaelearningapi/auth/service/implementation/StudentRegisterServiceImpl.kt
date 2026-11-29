@@ -36,7 +36,13 @@ class StudentRegisterServiceImpl(
         val firstName = request.firstName.trim()
         val lastName = request.lastName.trim()
         val phoneNumber = request.phoneNumber.trim()
-        val password = passwordEncoder.encode(request.password)
+
+        if (request.password.toByteArray(Charsets.UTF_8).size > 72) {
+            throw ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Password must not be more than 72 bytes.",
+            )
+        }
 
         if (userRepository.existsByEmail(email)){
             throw DuplicateResourceException(
@@ -56,17 +62,12 @@ class StudentRegisterServiceImpl(
             )
         }
 
-        if (request.password.toByteArray(Charsets.UTF_8).size > 72) {
-            throw ResponseStatusException(
-                HttpStatus.BAD_REQUEST,
-                "Password must not be more than 72 bytes.",
-            )
-        }
-
         val studentRole = roleRepository.findByName("STUDENT")
             .orElseThrow {
                 ResourceNotFoundException("Student role not found!", )
             }
+
+        val password = passwordEncoder.encode(request.password)
 
         val user = UserEntity(
             username = username,
@@ -97,9 +98,7 @@ class StudentRegisterServiceImpl(
             email = savedUser.email,
             firstName = savedStudent.firstName,
             lastName = savedStudent.lastName,
-            phoneNumber = savedStudent.phoneNumber ?: throw IllegalStateException(
-                "Student phone number missing!",
-            ),
+            phoneNumber = savedStudent.phoneNumber,
             message = "Student registered successfully!"
         )
     }
