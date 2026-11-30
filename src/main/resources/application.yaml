@@ -3,9 +3,9 @@ spring:
     name: KarPia E-Learning API
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/karpia_db
-    username: postgres
-    password: serey123
+    url: jdbc:postgresql://localhost:5432/${DATABASE_NAME}
+    username: ${USERNAME}
+    password: ${PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:

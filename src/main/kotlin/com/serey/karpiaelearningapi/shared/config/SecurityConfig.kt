@@ -31,9 +31,24 @@ class SecurityConfig(
                 )
             }
             .authorizeHttpRequests {
-                it.requestMatchers(HttpMethod.OPTIONS,).permitAll()
+                it.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 it.requestMatchers(Appconstants.MAIN_PATH+"/auth/**").permitAll()
                 it.requestMatchers(Appconstants.MAIN_PATH+"/error").permitAll()
+
+                it.requestMatchers(
+                    HttpMethod.GET,
+                    Appconstants.MAIN_PATH+"/categories",
+                    Appconstants.MAIN_PATH+"/categories/**",
+                ).permitAll()
+
+                it.requestMatchers(
+                    Appconstants.MAIN_PATH+"/admin/**"
+                ).hasRole("ADMIN")
+
+                it.requestMatchers(
+                    Appconstants.MAIN_PATH+"/student/**"
+                ).hasRole("STUDENT")
+
                 it.anyRequest().authenticated()
             }
 
