@@ -78,4 +78,55 @@ class GlobalExceptionHandler {
                 )
             )
     }
+
+    @ExceptionHandler(DuplicateResourceException::class)
+    fun handleDuplicateEmailException(
+        e: DuplicateResourceException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.CONFLICT)
+            .body(ApiResponse.failure(
+                message = e.message ?: "Resource already exists",
+            )
+        )
+    }
+
+    @ExceptionHandler(UsernameAlreadyExistException::class)
+    fun handleUsernameAlreadyExistException(
+        e: UsernameAlreadyExistException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.CONFLICT)
+            .body(
+                ApiResponse.failure(
+                    message = e.message ?: "Username already exists",
+                )
+            )
+    }
+
+    @ExceptionHandler(AuthenticationException::class)
+    fun handleAuthenticationException(
+        e: AuthenticationException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.UNAUTHORIZED)
+            .body(
+                ApiResponse.failure(
+                    message = e.message ?: "Authentication error",
+                )
+            )
+    }
+
+    @ExceptionHandler(ForbiddenException::class)
+    fun handleForbiddenException(
+        e: ForbiddenException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.FORBIDDEN)
+            .body(
+                ApiResponse.failure(
+                    message = e.message ?: "Forbidden"
+                )
+            )
+    }
 }
