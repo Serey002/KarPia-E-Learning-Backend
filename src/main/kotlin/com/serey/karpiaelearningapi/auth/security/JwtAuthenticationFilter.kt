@@ -32,7 +32,7 @@ class JwtAuthenticationFilter(
         try {
             val jwt = jwtService.decodeToken(token)
             val tokenType = jwt.getClaimAsString("token_type")
-            if (tokenType != "access"){
+            if (tokenType != "bearer"){
                 filterChain.doFilter(request, response)
                 return
             }

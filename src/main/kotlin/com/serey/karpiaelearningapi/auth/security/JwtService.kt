@@ -41,7 +41,7 @@ class JwtService(
             .expiresAt(expiration)
             .claim("email", email)
             .claim("roles", roles)
-            .claim("token_type", "Bearer")
+            .claim("token_type", "bearer")
             .build()
 
         val jwt = jwtEncoder.encode(

@@ -16,6 +16,6 @@ spring:
   security:
     jwt:
       secret: ${SECURITY_JWT_SECRET}
-      issuer: karpia-api
-      access-token-expiration: 900
-      refresh-token-expiration: 600
+      issuer: http://localhost:8080
+      access-token-expiration: 9000
+      refresh-token-expiration: 6000

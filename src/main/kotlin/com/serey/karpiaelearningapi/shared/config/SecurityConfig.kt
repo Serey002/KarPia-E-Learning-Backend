@@ -33,7 +33,7 @@ class SecurityConfig(
             .authorizeHttpRequests {
                 it.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 it.requestMatchers(Appconstants.MAIN_PATH+"/auth/**").permitAll()
-                it.requestMatchers(Appconstants.MAIN_PATH+"/error").permitAll()
+                it.requestMatchers("/error").permitAll()
 
                 it.requestMatchers(
                     HttpMethod.GET,
@@ -42,22 +42,33 @@ class SecurityConfig(
                 ).permitAll()
 
                 it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/admin/**"
+                    Appconstants.MAIN_PATH+"/test/public",
+                ).permitAll()
+
+                it.requestMatchers(
+                    Appconstants.MAIN_PATH+"/test/admin"
                 ).hasRole("ADMIN")
 
                 it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/student/**"
+                    Appconstants.MAIN_PATH+"/test/student"
                 ).hasRole("STUDENT")
 
                 it.anyRequest().authenticated()
             }
 
-        //Return 401 when authentication is required
+            //Return 401 and 403 when authentication and authorization are required
             .exceptionHandling { exception ->
                 exception.authenticationEntryPoint { _, response, _ ->
                     response.sendError(
                         HttpServletResponse.SC_UNAUTHORIZED,
                         "Unauthorized"
+                    )
+                }
+
+                exception.accessDeniedHandler { _, response, _ ->
+                    response.sendError(
+                        HttpServletResponse.SC_FORBIDDEN,
+                        "Forbidden"
                     )
                 }
             }
