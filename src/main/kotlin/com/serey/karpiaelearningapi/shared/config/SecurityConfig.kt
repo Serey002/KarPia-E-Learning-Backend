@@ -3,6 +3,7 @@ package com.serey.karpiaelearningapi.shared.config
 import com.serey.karpiaelearningapi.auth.security.JwtAuthenticationFilter
 import com.serey.karpiaelearningapi.auth.security.JwtService
 import com.serey.karpiaelearningapi.shared.Appconstants
+import jakarta.servlet.DispatcherType
 import jakarta.servlet.http.HttpServletResponse
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -42,16 +43,42 @@ class SecurityConfig(
                 ).permitAll()
 
                 it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/test/public",
-                ).permitAll()
-
-                it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/test/admin"
+                    HttpMethod.OPTIONS,
+                    Appconstants.MAIN_PATH+"/categories",
+                    Appconstants.MAIN_PATH+"/categories/**",
                 ).hasRole("ADMIN")
 
                 it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/test/student"
-                ).hasRole("STUDENT")
+                    HttpMethod.GET,
+                    Appconstants.MAIN_PATH+"/courses",
+                    Appconstants.MAIN_PATH+"/courses/**",
+                ).hasAnyRole("STUDENT", "ADMIN")
+
+                it.requestMatchers(
+                    Appconstants.MAIN_PATH+"/courses/**",
+                    Appconstants.MAIN_PATH+"/courses/**",
+                ).hasRole("ADMIN")
+
+                it.requestMatchers(
+                    HttpMethod.GET,
+                    Appconstants.MAIN_PATH+"/chapters",
+                    Appconstants.MAIN_PATH+"/chapters/**",
+                ).hasAnyRole("STUDENT", "ADMIN")
+
+                it.requestMatchers(
+                    Appconstants.MAIN_PATH+"/chapters",
+                    Appconstants.MAIN_PATH+"/chapters/**",
+                ).hasRole("ADMIN")
+
+                it.requestMatchers(
+                    Appconstants.MAIN_PATH+"/student/me",
+                    Appconstants.MAIN_PATH+"/student/me/**",
+                )
+
+                it.requestMatchers(
+                    Appconstants.MAIN_PATH+"/admin",
+                    Appconstants.MAIN_PATH+"/admin/**",
+                )
 
                 it.anyRequest().authenticated()
             }
