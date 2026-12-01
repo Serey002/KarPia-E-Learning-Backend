@@ -4,6 +4,7 @@ import com.serey.karpiaelearningapi.auth.dto.request.LogoutRequest
 import com.serey.karpiaelearningapi.auth.dto.request.RefreshTokenRequest
 import com.serey.karpiaelearningapi.auth.dto.response.LogoutResponse
 import com.serey.karpiaelearningapi.auth.dto.response.RefreshTokenResponse
+import com.serey.karpiaelearningapi.auth.dto.response.TokenDataResponse
 import com.serey.karpiaelearningapi.auth.service.RefreshTokenService
 import com.serey.karpiaelearningapi.shared.Appconstants
 import com.serey.karpiaelearningapi.shared.response.ApiResponse
@@ -25,7 +26,7 @@ class RefreshTokenController(
     @PostMapping("/refresh")
     fun refreshAccessToken(
         @Validated @RequestBody request: RefreshTokenRequest
-    ): ResponseEntity<ApiResponse<RefreshTokenResponse>> {
+    ): ResponseEntity<ApiResponse<TokenDataResponse>> {
         val response = refreshTokenService.refreshAccessToken(request.refreshToken)
         return ResponseEntity
             .status(HttpStatus.OK)

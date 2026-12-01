@@ -8,5 +8,4 @@ data class StudentRegisterResponse(
     val firstName: String,
     val lastName: String,
     val phoneNumber: String,
-    val message : String
 )

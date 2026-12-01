@@ -1,6 +1,7 @@
 package com.serey.karpiaelearningapi.auth.service.implementation
 
 import com.serey.karpiaelearningapi.auth.dto.response.RefreshTokenResponse
+import com.serey.karpiaelearningapi.auth.dto.response.TokenDataResponse
 import com.serey.karpiaelearningapi.auth.entity.RefreshTokenEntity
 import com.serey.karpiaelearningapi.auth.repository.RefreshTokenRepository
 import com.serey.karpiaelearningapi.auth.security.JwtProperties
@@ -43,7 +44,7 @@ class RefreshTokenServiceImpl(
     }
 
     @Transactional
-    override fun refreshAccessToken(rawRefreshToken: String): RefreshTokenResponse {
+    override fun refreshAccessToken(rawRefreshToken: String): TokenDataResponse {
         val tokenHash = refreshTokenGenerator.hashToken(rawRefreshToken)
         val storedToken = refreshTokenRepository.findByTokenHashForUpdate(tokenHash)
             ?: throw AuthenticationException("Invalid or expired refresh token")
@@ -89,7 +90,7 @@ class RefreshTokenServiceImpl(
         )
 
         val newRefreshToken = createRefreshToken(user)
-        return RefreshTokenResponse(
+        return TokenDataResponse(
             accessToken = newAccessToken,
             refreshToken = newRefreshToken,
             tokenType = "Bearer",
