@@ -10,6 +10,7 @@ import com.serey.karpiaelearningapi.shared.response.ApiResponse
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
+import org.springframework.security.access.prepost.PreAuthorize
 import org.springframework.web.bind.annotation.DeleteMapping
 import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PathVariable
@@ -56,6 +57,7 @@ class CategoryController(
             )
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/create")
     fun createCategory(
         @Valid @RequestBody request: CreateCategoryRequest
@@ -72,6 +74,7 @@ class CategoryController(
             )
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/update/{id}")
     fun updateCategory(
         @PathVariable id: Long,
@@ -89,6 +92,7 @@ class CategoryController(
             )
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/delete/{id}")
     fun deleteCategory(
         @PathVariable id: Long

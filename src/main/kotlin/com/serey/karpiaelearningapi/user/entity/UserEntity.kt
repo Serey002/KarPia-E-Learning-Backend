@@ -1,7 +1,10 @@
 package com.serey.karpiaelearningapi.user.entity
 
+import com.serey.karpiaelearningapi.shared.enum.Gender
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
+import jakarta.persistence.EnumType
+import jakarta.persistence.Enumerated
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
@@ -22,6 +25,9 @@ class UserEntity(
     var email: String,
     @Column(name = "password",nullable = false, length = 255)
     var password: String?,
+    @Enumerated(EnumType.STRING)
+    @Column(name = "gender", length = 20)
+    var gender: Gender? = null,
     @Column(name = "is_active",nullable = false)
     var active: Boolean = true,
     @Column(name = "created_at",nullable = false, updatable = false)

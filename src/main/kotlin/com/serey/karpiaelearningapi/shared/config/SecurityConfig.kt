@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.http.HttpMethod
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
 import org.springframework.security.config.http.SessionCreationPolicy
@@ -16,6 +17,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 class SecurityConfig(
     private val jwtService: JwtService
 ){
@@ -35,52 +37,13 @@ class SecurityConfig(
             .authorizeHttpRequests {
                 it.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 it.requestMatchers(Appconstants.MAIN_PATH+"/auth/**").permitAll()
+                it.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 it.requestMatchers("/error").permitAll()
-
                 it.requestMatchers(
                     HttpMethod.GET,
-                    Appconstants.MAIN_PATH+"/categories",
-                    Appconstants.MAIN_PATH+"/categories/**",
+                    Appconstants.MAIN_PATH+"/catgories",
+                    Appconstants.MAIN_PATH+"/categories/**"
                 ).permitAll()
-
-                it.requestMatchers(
-                    HttpMethod.OPTIONS,
-                    Appconstants.MAIN_PATH+"/categories",
-                    Appconstants.MAIN_PATH+"/categories/**",
-                ).hasRole("ADMIN")
-
-                it.requestMatchers(
-                    HttpMethod.GET,
-                    Appconstants.MAIN_PATH+"/courses",
-                    Appconstants.MAIN_PATH+"/courses/**",
-                ).hasAnyRole("STUDENT", "ADMIN")
-
-                it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/courses/**",
-                    Appconstants.MAIN_PATH+"/courses/**",
-                ).hasRole("ADMIN")
-
-                it.requestMatchers(
-                    HttpMethod.GET,
-                    Appconstants.MAIN_PATH+"/chapters",
-                    Appconstants.MAIN_PATH+"/chapters/**",
-                ).hasAnyRole("STUDENT", "ADMIN")
-
-                it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/chapters",
-                    Appconstants.MAIN_PATH+"/chapters/**",
-                ).hasRole("ADMIN")
-
-                it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/student/me",
-                    Appconstants.MAIN_PATH+"/student/me/**",
-                )
-
-                it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/admin",
-                    Appconstants.MAIN_PATH+"/admin/**",
-                )
-
                 it.anyRequest().authenticated()
             }
 

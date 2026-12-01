@@ -5,6 +5,7 @@ import com.serey.karpiaelearningapi.auth.dto.response.BaseAuthResponse
 import com.serey.karpiaelearningapi.auth.dto.response.StudentRegisterResponse
 import com.serey.karpiaelearningapi.auth.service.StudentRegisterService
 import com.serey.karpiaelearningapi.role.repository.RoleRepository
+import com.serey.karpiaelearningapi.shared.enum.Gender
 import com.serey.karpiaelearningapi.shared.exception.DuplicateResourceException
 import com.serey.karpiaelearningapi.shared.exception.ResourceNotFoundException
 import com.serey.karpiaelearningapi.shared.exception.UsernameAlreadyExistException
@@ -38,6 +39,7 @@ class StudentRegisterServiceImpl(
         val firstName = request.firstName.trim()
         val lastName = request.lastName.trim()
         val phoneNumber = request.phoneNumber.trim()
+        val gender = request.gender
 
         if (request.password.toByteArray(Charsets.UTF_8).size > 72) {
             throw ResponseStatusException(
@@ -74,7 +76,8 @@ class StudentRegisterServiceImpl(
         val user = UserEntity(
             username = username,
             email = email,
-            password = password
+            password = password,
+            gender = gender,
         )
         val savedUser = userRepository.save(user)
         val student = StudentEntity(
@@ -104,6 +107,7 @@ class StudentRegisterServiceImpl(
                 firstName = savedStudent.firstName,
                 lastName = savedStudent.lastName,
                 phoneNumber = savedStudent.phoneNumber,
+                gender = gender,
             )
         )
     }
