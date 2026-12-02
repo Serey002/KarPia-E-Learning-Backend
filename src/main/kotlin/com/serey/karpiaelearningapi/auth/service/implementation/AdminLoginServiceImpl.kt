@@ -10,7 +10,7 @@ import com.serey.karpiaelearningapi.auth.service.AdminLoginService
 import com.serey.karpiaelearningapi.auth.service.RefreshTokenService
 import com.serey.karpiaelearningapi.role.repository.RoleRepository
 import com.serey.karpiaelearningapi.shared.exception.AuthenticationException
-import com.serey.karpiaelearningapi.shared.exception.ForbiddenException
+import com.serey.karpiaelearningapi.shared.exception.AccessDeniedException
 import com.serey.karpiaelearningapi.shared.exception.ResourceNotFoundException
 import com.serey.karpiaelearningapi.user.repository.AdminRepository
 import com.serey.karpiaelearningapi.user.repository.UserRepository
@@ -42,7 +42,7 @@ class AdminLoginServiceImpl(
         )
 
         if (!user.active) {
-            throw ForbiddenException(
+            throw AccessDeniedException(
                 "User is not active!"
             )
         }
@@ -63,7 +63,7 @@ class AdminLoginServiceImpl(
             roleId = requireNotNull(adminRole.id)
         )
         if (!hasAdminRole) {
-            throw ForbiddenException(
+            throw AccessDeniedException(
                 "You do not have permission to access this resource."
             )
         }

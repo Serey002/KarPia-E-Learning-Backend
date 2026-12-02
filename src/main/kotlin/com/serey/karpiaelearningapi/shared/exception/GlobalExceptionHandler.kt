@@ -8,6 +8,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException
 import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
+import org.springframework.security.access.AccessDeniedException
 
 @RestControllerAdvice
 class GlobalExceptionHandler {
@@ -117,15 +118,15 @@ class GlobalExceptionHandler {
             )
     }
 
-    @ExceptionHandler(ForbiddenException::class)
+    @ExceptionHandler(AccessDeniedException::class)
     fun handleForbiddenException(
-        e: ForbiddenException
+        e: AccessDeniedException
     ): ResponseEntity<ApiResponse<Nothing>> {
         return ResponseEntity
             .status(HttpStatus.FORBIDDEN)
             .body(
                 ApiResponse.failure(
-                    message = e.message ?: "Forbidden"
+                    message = "You are not have permission to perform this action",
                 )
             )
     }

@@ -19,7 +19,9 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @EnableWebSecurity
 @EnableMethodSecurity
 class SecurityConfig(
-    private val jwtService: JwtService
+    private val jwtService: JwtService,
+    private val authenticationEntryPoint: RestAuthenticationEntryPoint,
+    private val accessDeniedHandler: RestAccessDeniedHandler
 ){
 
     val jwtAuthenticationFilter = JwtAuthenticationFilter(jwtService)
@@ -48,20 +50,9 @@ class SecurityConfig(
             }
 
             //Return 401 and 403 when authentication and authorization are required
-            .exceptionHandling { exception ->
-                exception.authenticationEntryPoint { _, response, _ ->
-                    response.sendError(
-                        HttpServletResponse.SC_UNAUTHORIZED,
-                        "Unauthorized"
-                    )
-                }
-
-                exception.accessDeniedHandler { _, response, _ ->
-                    response.sendError(
-                        HttpServletResponse.SC_FORBIDDEN,
-                        "Forbidden"
-                    )
-                }
+            .exceptionHandling {
+                it.authenticationEntryPoint(authenticationEntryPoint)
+                it.accessDeniedHandler(accessDeniedHandler)
             }
 
         //Disable default authentication mechanisms
