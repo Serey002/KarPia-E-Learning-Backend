@@ -48,6 +48,11 @@ class SecurityConfig(
                     Appconstants.MAIN_PATH+"/catgories",
                     Appconstants.MAIN_PATH+"/categories/**"
                 ).permitAll()
+                it.requestMatchers(
+                    HttpMethod.GET,
+                    Appconstants.MAIN_PATH+"/courses",
+                    Appconstants.MAIN_PATH+"/courses/**"
+                ).permitAll()
                 it.anyRequest().authenticated()
             }
 

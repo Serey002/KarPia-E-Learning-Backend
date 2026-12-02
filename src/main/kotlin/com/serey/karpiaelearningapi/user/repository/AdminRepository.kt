@@ -8,7 +8,7 @@ import java.util.Optional
 @Repository
 interface AdminRepository: JpaRepository<AdminEntity, Long> {
     fun findByPhoneNumber(phoneNumber: String): Optional<AdminEntity>
-    fun findByUser_Id(userId: Long): Optional<AdminEntity>
+    fun findByUser_Id(userId: Long?): Optional<AdminEntity>
     fun existsByPhoneNumber(phoneNumber: String): Boolean
 
 }
