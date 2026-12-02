@@ -81,10 +81,10 @@ class CourseServiceImpl(
         course.category = category
         course.title = request.title?: course.title
         course.slug = newSlug
-        course.description = request.description
-        course.thumbnailUrl = request.thumbnailUrl
-        course.language = request.language
-        course.skillLevel = request.skillLevel
+        course.description = request.description?: course.description
+        course.thumbnailUrl = request.thumbnailUrl?: course.thumbnailUrl
+        course.language = request.language ?: course.language
+        course.skillLevel = request.skillLevel?: course.skillLevel
         val updateCourse = courseRepository.save(course)
         return updateCourse.toResponse()
     }

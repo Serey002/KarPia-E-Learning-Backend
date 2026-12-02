@@ -9,10 +9,10 @@ data class UpdateCourseRequest(
         max = 200,
         message = "Title must not contain more than 200 characters."
     )
-    val title: String? = null,
+    val title: String?,
 
     @field:Size(max = 200, message = "Thumbnail URL must not exceed 200 characters")
-    val description: String? = null,
+    val description: String?,
 
     @field:Size(
         max = 500,
@@ -20,10 +20,9 @@ data class UpdateCourseRequest(
     )
     val thumbnailUrl: String?,
 
-    @field:NotBlank(message = "Language is required")
     @field:Size(max = 100, message = "Language mustn't exceed 100 characters")
-    val language: String,
+    val language: String?,
 
-    @field:NotBlank(message = "Skill Level is required")
-    val skillLevel: String,
+    @field:Size(max = 100, message = "Skill Level mustn't exceed 100 characters")
+    val skillLevel: String?,
 )
