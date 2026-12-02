@@ -1,9 +1,12 @@
 package com.serey.karpiaelearningapi.course.entity
 
 import com.serey.karpiaelearningapi.category.entity.CategoryEntity
+import com.serey.karpiaelearningapi.shared.enum.CourseStatus
 import com.serey.karpiaelearningapi.user.entity.AdminEntity
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
+import jakarta.persistence.EnumType
+import jakarta.persistence.Enumerated
 import jakarta.persistence.FetchType
 import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
@@ -38,8 +41,9 @@ class CourseEntity(
     @Column(name = "thumbnail_url", length = 500)
     var thumbnailUrl: String? = null,
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 30)
-    var status: String,
+    var status: CourseStatus,
 
     @Column(name = "created_at", nullable = false, updatable = false)
     var createdAt: LocalDateTime = LocalDateTime.now(),
