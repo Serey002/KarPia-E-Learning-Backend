@@ -54,8 +54,11 @@ class CourseServiceImpl(
             createdByAdmin = admin,
             title = request.title.trim(),
             slug = slug,
+            description = request.description,
             thumbnailUrl = request.thumbnailUrl,
-            status = CourseStatus.DRAFT
+            status = CourseStatus.DRAFT,
+            language = request.language,
+            skillLevel = request.skillLevel,
         )
         val savedCourse = courseRepository.save(course)
         return savedCourse.toResponse()
@@ -78,7 +81,10 @@ class CourseServiceImpl(
         course.category = category
         course.title = request.title?: course.title
         course.slug = newSlug
+        course.description = request.description
         course.thumbnailUrl = request.thumbnailUrl
+        course.language = request.language
+        course.skillLevel = request.skillLevel
         val updateCourse = courseRepository.save(course)
         return updateCourse.toResponse()
     }
@@ -137,8 +143,11 @@ class CourseServiceImpl(
             createdByAdminId = requireNotNull(createdByAdmin.id),
             title = title,
             slug = slug,
+            description = description,
             thumbnailUrl = thumbnailUrl,
             status = status.name,
+            language = language,
+            skillLevel = skillLevel,
             createdAt = createdAt,
             updatedAt = updatedAt,
 

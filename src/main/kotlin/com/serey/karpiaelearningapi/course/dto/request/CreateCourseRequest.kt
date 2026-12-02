@@ -16,9 +16,20 @@ data class CreateCourseRequest(
         message = "Title must not contain more than 200 characters."
     )
     val title: String,
+
+    @field:Size(max = 200, message = "Thumbnail URL must not exceed 200 characters")
+    val description: String? = null,
+
     @field:Size(
         max = 500,
         message = "Thumbnail URL must not exceed 500 characters"
     )
     val thumbnailUrl: String? = null,
+
+    @field:NotBlank(message = "Language is required")
+    @field:Size(max = 100, message = "Language mustn't exceed 100 characters")
+    val language: String,
+
+    @field:NotBlank(message = "Skill Level is required")
+    val skillLevel: String,
 )

@@ -35,6 +35,9 @@ class CourseEntity(
     @Column(name = "title", nullable = false, length = 200)
     var title: String,
 
+    @Column(name = "description", length = 200)
+    var description: String? = null,
+
     @Column(name = "slug", nullable = false, unique = true, length = 220)
     var slug: String,
 
@@ -44,6 +47,12 @@ class CourseEntity(
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 30)
     var status: CourseStatus,
+
+    @Column(name = "language", nullable = false, length = 100)
+    var language: String,
+
+    @Column(name = "skill_level", nullable = false, length = 100)
+    var skillLevel: String,
 
     @Column(name = "created_at", nullable = false, updatable = false)
     var createdAt: LocalDateTime = LocalDateTime.now(),

@@ -8,8 +8,11 @@ data class CourseResponse(
     val createdByAdminId: Long,
     val title: String,
     val slug: String,
+    val description: String?,
     val thumbnailUrl: String?,
     val status: String,
+    val language: String,
+    val skillLevel: String,
     val createdAt: LocalDateTime,
     val updatedAt: LocalDateTime,
 )
