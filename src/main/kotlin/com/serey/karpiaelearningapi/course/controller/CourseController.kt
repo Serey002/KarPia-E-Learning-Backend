@@ -95,7 +95,7 @@ class CourseController(
     ): ResponseEntity<ApiResponse<String>> {
         val course = courseService.deleteCourse(id)
         return ResponseEntity
-            .status(HttpStatus.NO_CONTENT)
+            .status(HttpStatus.OK)
             .body(
                 ApiResponse(
                     success = false,

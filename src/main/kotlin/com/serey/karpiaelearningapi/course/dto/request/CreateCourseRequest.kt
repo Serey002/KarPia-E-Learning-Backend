@@ -1,10 +1,14 @@
 package com.serey.karpiaelearningapi.course.dto.request
 
 import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.NotNull
+import jakarta.validation.constraints.Null
+import jakarta.validation.constraints.Positive
 import jakarta.validation.constraints.Size
 
 data class CreateCourseRequest(
-    @field:NotBlank("Category id is required")
+    @field:NotNull("Category id is required")
+    @field:Positive(message = "Course id must be greater than 0")
     val categoryId: Long,
     @field:NotBlank("title is required")
     @field:Size(
