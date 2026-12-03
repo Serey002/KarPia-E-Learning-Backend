@@ -8,6 +8,7 @@ import com.serey.karpiaelearningapi.course.service.CourseService
 import com.serey.karpiaelearningapi.shared.Appconstants
 import com.serey.karpiaelearningapi.shared.response.ApiResponse
 import jakarta.validation.Valid
+import org.springframework.data.domain.Page
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.security.access.prepost.PreAuthorize
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
 
 @RestController
@@ -26,8 +28,18 @@ class CourseController(
     private val courseService: CourseService
 ){
     @GetMapping
-    fun getAllCourse(): ResponseEntity<ApiResponse<List<CourseResponse>>> {
-        val courses = courseService.getAllCourses()
+    fun getAllCourse(
+        @RequestParam(required = false) keyword: String?,
+        @RequestParam(required = false) categoryId: Long?,
+        @RequestParam(defaultValue = "0") page: Int,
+        @RequestParam(defaultValue = "10") size: Int,
+    ): ResponseEntity<ApiResponse<Page<CourseResponse>>> {
+        val courses = courseService.getAllCourses(
+            keyword = keyword,
+            categoryId = categoryId,
+            page = page,
+            size = size
+        )
         return ResponseEntity
             .status(HttpStatus.OK)
             .body(

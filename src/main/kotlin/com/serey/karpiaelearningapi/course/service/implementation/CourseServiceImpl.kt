@@ -11,6 +11,9 @@ import com.serey.karpiaelearningapi.course.service.CourseService
 import com.serey.karpiaelearningapi.shared.enum.CourseStatus
 import com.serey.karpiaelearningapi.shared.exception.ResourceNotFoundException
 import com.serey.karpiaelearningapi.user.repository.AdminRepository
+import org.springframework.data.domain.Page
+import org.springframework.data.domain.PageRequest
+import org.springframework.data.domain.Sort
 import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -22,10 +25,18 @@ class CourseServiceImpl(
     private val categoryRepository: CategoryRepository,
     private val adminRepository: AdminRepository
 ): CourseService {
-    override fun getAllCourses(): List<CourseResponse> {
-        return courseRepository.findAll().map { course ->
-            course.toResponse()
-        }
+    override fun getAllCourses(keyword: String?, categoryId: Long?, page: Int, size: Int): Page<CourseResponse> {
+        val pageable = PageRequest.of(
+            page,
+            size,
+            Sort.by(Sort.Direction.ASC, "title")
+        )
+        val courses = courseRepository.searchAndFilterCourse(
+            keyword  = keyword?.trim()?.takeIf { it.isNotEmpty() },
+            categoryId = categoryId,
+            pageable = pageable
+        )
+        return courses.map { it.toResponse() }
     }
 
     override fun getCourseById(id: Long): CourseResponse {
