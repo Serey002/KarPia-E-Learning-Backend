@@ -3,14 +3,13 @@ package com.serey.karpiaelearningapi.auth.controller
 import com.serey.karpiaelearningapi.auth.dto.request.AdminLoginRequest
 import com.serey.karpiaelearningapi.auth.dto.request.StudentLoginRequest
 import com.serey.karpiaelearningapi.auth.dto.request.StudentRegisterRequest
-import com.serey.karpiaelearningapi.auth.dto.response.AdminLoginResponse
-import com.serey.karpiaelearningapi.auth.dto.response.StudentLoginResponse
+import com.serey.karpiaelearningapi.auth.dto.response.BaseAuthResponse
 import com.serey.karpiaelearningapi.auth.dto.response.StudentRegisterResponse
 import com.serey.karpiaelearningapi.auth.service.AdminLoginService
 import com.serey.karpiaelearningapi.auth.service.StudentLoginService
 import com.serey.karpiaelearningapi.auth.service.StudentRegisterService
-import com.serey.karpiaelearningapi.auth.service.implementation.StudentRegisterServiceImpl
 import com.serey.karpiaelearningapi.shared.Appconstants
+import com.serey.karpiaelearningapi.shared.response.ApiResponse
 import jakarta.validation.Valid
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -30,7 +29,7 @@ class AuthController(
     @PostMapping("/register/student")
     fun registerStudent(
         @Valid @RequestBody request: StudentRegisterRequest
-    ): ResponseEntity<StudentRegisterResponse> {
+    ): ResponseEntity<ApiResponse<StudentRegisterResponse>> {
         val response = studentRegisterService.registerStudent(request)
         return ResponseEntity
             .status(HttpStatus.CREATED)
@@ -42,24 +41,32 @@ class AuthController(
     @PostMapping("/login/student")
     fun loginStudent(
         @Valid @RequestBody request: StudentLoginRequest
-    ): ResponseEntity<StudentLoginResponse> {
+    ): ResponseEntity<ApiResponse<BaseAuthResponse>> {
         val response = studentLoginService.studentLogin(request)
         return ResponseEntity
             .status(HttpStatus.OK)
             .body(
-                response
+                ApiResponse(
+                    success = true,
+                    message = "Successfully logged in.",
+                    data = response
+                )
             )
     }
 
     @PostMapping("/login/admin")
     fun loginAdmin(
         @Valid @RequestBody request: AdminLoginRequest
-    ): ResponseEntity<AdminLoginResponse> {
+    ): ResponseEntity<ApiResponse<BaseAuthResponse>> {
         val response = adminLoginService.adminLogin(request)
         return ResponseEntity
             .status(HttpStatus.OK)
             .body(
-                response
+                ApiResponse(
+                    success = true,
+                    message = "Successfully logged in.",
+                    data = response
+                )
             )
     }
 

@@ -1,5 +1,5 @@
 package com.serey.karpiaelearningapi.shared.exception
 
-class ForbiddenException(
+class AccessDeniedException(
     message: String,
 ): RuntimeException(message)

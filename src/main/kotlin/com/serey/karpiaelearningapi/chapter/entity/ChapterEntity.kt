@@ -26,9 +26,6 @@ class ChapterEntity(
     @Column(name = "title", nullable = false, length = 200)
     var title: String,
 
-    @Column(name = "description", columnDefinition = "TEXT")
-    var description: String? = null,
-
     @Column(name = "content_url", length = 500)
     var contentUrl: String? = null,
 

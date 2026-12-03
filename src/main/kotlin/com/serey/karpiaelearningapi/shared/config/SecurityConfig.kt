@@ -8,16 +8,22 @@ import jakarta.servlet.http.HttpServletResponse
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.http.HttpMethod
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity
 import org.springframework.security.config.annotation.web.builders.HttpSecurity
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
 import org.springframework.security.config.http.SessionCreationPolicy
 import org.springframework.security.web.SecurityFilterChain
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter
+import org.springframework.web.cors.CorsConfiguration
+import org.springframework.web.cors.CorsConfigurationSource
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource
 
 @Configuration
-@EnableWebSecurity
+@EnableMethodSecurity
 class SecurityConfig(
-    private val jwtService: JwtService
+    private val jwtService: JwtService,
+    private val authenticationEntryPoint: RestAuthenticationEntryPoint,
+    private val accessDeniedHandler: RestAccessDeniedHandler
 ){
 
     val jwtAuthenticationFilter = JwtAuthenticationFilter(jwtService)
@@ -25,6 +31,7 @@ class SecurityConfig(
     @Bean
     fun securityFilterChain(http: HttpSecurity): SecurityFilterChain {
         http
+            .cors {  }
             .csrf { it.disable() }
             .sessionManagement {
                 it.sessionCreationPolicy(
@@ -34,70 +41,25 @@ class SecurityConfig(
             .authorizeHttpRequests {
                 it.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 it.requestMatchers(Appconstants.MAIN_PATH+"/auth/**").permitAll()
+                it.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 it.requestMatchers("/error").permitAll()
-
                 it.requestMatchers(
                     HttpMethod.GET,
-                    Appconstants.MAIN_PATH+"/categories",
-                    Appconstants.MAIN_PATH+"/categories/**",
+                    Appconstants.MAIN_PATH+"/catgories",
+                    Appconstants.MAIN_PATH+"/categories/**"
                 ).permitAll()
-
-                it.requestMatchers(
-                    HttpMethod.OPTIONS,
-                    Appconstants.MAIN_PATH+"/categories",
-                    Appconstants.MAIN_PATH+"/categories/**",
-                ).hasRole("ADMIN")
-
                 it.requestMatchers(
                     HttpMethod.GET,
                     Appconstants.MAIN_PATH+"/courses",
-                    Appconstants.MAIN_PATH+"/courses/**",
-                ).hasAnyRole("STUDENT", "ADMIN")
-
-                it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/courses/**",
-                    Appconstants.MAIN_PATH+"/courses/**",
-                ).hasRole("ADMIN")
-
-                it.requestMatchers(
-                    HttpMethod.GET,
-                    Appconstants.MAIN_PATH+"/chapters",
-                    Appconstants.MAIN_PATH+"/chapters/**",
-                ).hasAnyRole("STUDENT", "ADMIN")
-
-                it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/chapters",
-                    Appconstants.MAIN_PATH+"/chapters/**",
-                ).hasRole("ADMIN")
-
-                it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/student/me",
-                    Appconstants.MAIN_PATH+"/student/me/**",
-                )
-
-                it.requestMatchers(
-                    Appconstants.MAIN_PATH+"/admin",
-                    Appconstants.MAIN_PATH+"/admin/**",
-                )
-
+                    Appconstants.MAIN_PATH+"/courses/**"
+                ).permitAll()
                 it.anyRequest().authenticated()
             }
 
             //Return 401 and 403 when authentication and authorization are required
-            .exceptionHandling { exception ->
-                exception.authenticationEntryPoint { _, response, _ ->
-                    response.sendError(
-                        HttpServletResponse.SC_UNAUTHORIZED,
-                        "Unauthorized"
-                    )
-                }
-
-                exception.accessDeniedHandler { _, response, _ ->
-                    response.sendError(
-                        HttpServletResponse.SC_FORBIDDEN,
-                        "Forbidden"
-                    )
-                }
+            .exceptionHandling {
+                it.authenticationEntryPoint(authenticationEntryPoint)
+                it.accessDeniedHandler(accessDeniedHandler)
             }
 
         //Disable default authentication mechanisms
@@ -112,5 +74,16 @@ class SecurityConfig(
             )
 
         return http.build()
+    }
+
+    @Bean
+    fun corsConfigurationSource(): CorsConfigurationSource {
+        val configuration = CorsConfiguration()
+        configuration.allowedOrigins = listOf("http://localhost:4200")
+        configuration.allowedMethods = listOf("GET", "POST", "PUT", "DELETE, OPTIONS")
+        configuration.allowCredentials = true
+        val source = UrlBasedCorsConfigurationSource()
+        source.registerCorsConfiguration("/**", configuration)
+        return source
     }
 }

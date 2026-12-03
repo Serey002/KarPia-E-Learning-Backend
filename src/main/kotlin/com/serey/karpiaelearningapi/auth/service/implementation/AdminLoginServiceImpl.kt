@@ -1,14 +1,16 @@
 package com.serey.karpiaelearningapi.auth.service.implementation
 
 import com.serey.karpiaelearningapi.auth.dto.request.AdminLoginRequest
-import com.serey.karpiaelearningapi.auth.dto.response.AdminLoginResponse
+import com.serey.karpiaelearningapi.auth.dto.response.BaseAuthResponse
+import com.serey.karpiaelearningapi.auth.dto.response.TokenDataResponse
+import com.serey.karpiaelearningapi.auth.dto.response.UserDataResponse
 import com.serey.karpiaelearningapi.auth.security.JwtProperties
 import com.serey.karpiaelearningapi.auth.security.JwtService
 import com.serey.karpiaelearningapi.auth.service.AdminLoginService
 import com.serey.karpiaelearningapi.auth.service.RefreshTokenService
 import com.serey.karpiaelearningapi.role.repository.RoleRepository
 import com.serey.karpiaelearningapi.shared.exception.AuthenticationException
-import com.serey.karpiaelearningapi.shared.exception.ForbiddenException
+import com.serey.karpiaelearningapi.shared.exception.AccessDeniedException
 import com.serey.karpiaelearningapi.shared.exception.ResourceNotFoundException
 import com.serey.karpiaelearningapi.user.repository.AdminRepository
 import com.serey.karpiaelearningapi.user.repository.UserRepository
@@ -32,7 +34,7 @@ class AdminLoginServiceImpl(
     @Transactional
     override fun adminLogin(
         request: AdminLoginRequest
-    ): AdminLoginResponse {
+    ): BaseAuthResponse {
         val email = request.email.trim().lowercase()
         val user = userRepository.findByEmail(email) ?:
         throw AuthenticationException(
@@ -40,7 +42,7 @@ class AdminLoginServiceImpl(
         )
 
         if (!user.active) {
-            throw ForbiddenException(
+            throw AccessDeniedException(
                 "User is not active!"
             )
         }
@@ -61,7 +63,7 @@ class AdminLoginServiceImpl(
             roleId = requireNotNull(adminRole.id)
         )
         if (!hasAdminRole) {
-            throw ForbiddenException(
+            throw AccessDeniedException(
                 "You do not have permission to access this resource."
             )
         }
@@ -80,19 +82,22 @@ class AdminLoginServiceImpl(
         )
         val refreshToken = refreshTokenService.createRefreshToken(user)
 
-        return AdminLoginResponse(
-            userId = requireNotNull(user.id),
-            adminId = requireNotNull(admin.id),
-            username = user.username,
-            email = user.email,
-            firstName = admin.firstName,
-            lastName = admin.lastName,
-            phoneNumber = admin.phoneNumber,
-            message = "Admin login successfully!",
-            accessToken = accessToken,
-            refreshToken = refreshToken,
-            tokenType = "Bearer",
-            expiresIn = jwtProperties.accessTokenExpiration
+        return BaseAuthResponse(
+            UserDataResponse(
+                userId = requireNotNull(user.id),
+                adminId = requireNotNull(admin.id),
+                username = user.username,
+                email = user.email,
+                firstName = admin.firstName,
+                lastName = admin.lastName,
+                phoneNumber = admin.phoneNumber,
+            ),
+            TokenDataResponse(
+                accessToken = accessToken,
+                refreshToken = refreshToken,
+                tokenType = "Bearer",
+                expiresIn = jwtProperties.accessTokenExpiration
+            )
         )
     }
 }

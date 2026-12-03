@@ -1,5 +1,6 @@
 package com.serey.karpiaelearningapi.auth.dto.request
 
+import com.serey.karpiaelearningapi.shared.enum.Gender
 import jakarta.validation.constraints.Email
 import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Size
@@ -28,5 +29,7 @@ data class StudentRegisterRequest(
 
     @field:NotBlank(message = "Phone number is required!")
     @field:Size(min = 8, max = 100, message = "Phone number must be between 8 and 100!")
-    val phoneNumber: String
+    val phoneNumber: String,
+
+    val gender: Gender? = null,
 )

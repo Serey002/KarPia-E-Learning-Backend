@@ -1,12 +1,15 @@
 package com.serey.karpiaelearningapi.auth.service.implementation
 
 import com.serey.karpiaelearningapi.auth.dto.request.StudentRegisterRequest
+import com.serey.karpiaelearningapi.auth.dto.response.BaseAuthResponse
 import com.serey.karpiaelearningapi.auth.dto.response.StudentRegisterResponse
 import com.serey.karpiaelearningapi.auth.service.StudentRegisterService
 import com.serey.karpiaelearningapi.role.repository.RoleRepository
+import com.serey.karpiaelearningapi.shared.enum.Gender
 import com.serey.karpiaelearningapi.shared.exception.DuplicateResourceException
 import com.serey.karpiaelearningapi.shared.exception.ResourceNotFoundException
 import com.serey.karpiaelearningapi.shared.exception.UsernameAlreadyExistException
+import com.serey.karpiaelearningapi.shared.response.ApiResponse
 import com.serey.karpiaelearningapi.user.entity.StudentEntity
 import com.serey.karpiaelearningapi.user.entity.UserEntity
 import com.serey.karpiaelearningapi.user.entity.UserRoleEntity
@@ -30,12 +33,13 @@ class StudentRegisterServiceImpl(
     @Transactional
     override fun registerStudent(
         request: StudentRegisterRequest
-    ): StudentRegisterResponse {
+    ): ApiResponse<StudentRegisterResponse> {
         val username = request.username.trim()
         val email = request.email.trim().lowercase()
         val firstName = request.firstName.trim()
         val lastName = request.lastName.trim()
         val phoneNumber = request.phoneNumber.trim()
+        val gender = request.gender
 
         if (request.password.toByteArray(Charsets.UTF_8).size > 72) {
             throw ResponseStatusException(
@@ -72,7 +76,8 @@ class StudentRegisterServiceImpl(
         val user = UserEntity(
             username = username,
             email = email,
-            password = password
+            password = password,
+            gender = gender,
         )
         val savedUser = userRepository.save(user)
         val student = StudentEntity(
@@ -91,15 +96,19 @@ class StudentRegisterServiceImpl(
 
         userRoleRepository.save(userRole)
 
-        return StudentRegisterResponse(
-            userId = requireNotNull(savedUser.id),
-            studentId = requireNotNull(savedStudent.id),
-            username = savedUser.username,
-            email = savedUser.email,
-            firstName = savedStudent.firstName,
-            lastName = savedStudent.lastName,
-            phoneNumber = savedStudent.phoneNumber,
-            message = "Student registered successfully!"
+        return ApiResponse(
+            success = true,
+            message = "Successfully registered new student",
+            data = StudentRegisterResponse(
+                userId = requireNotNull(savedUser.id),
+                studentId = requireNotNull(savedStudent.id),
+                username = savedUser.username,
+                email = savedUser.email,
+                firstName = savedStudent.firstName,
+                lastName = savedStudent.lastName,
+                phoneNumber = savedStudent.phoneNumber,
+                gender = gender,
+            )
         )
     }
 }

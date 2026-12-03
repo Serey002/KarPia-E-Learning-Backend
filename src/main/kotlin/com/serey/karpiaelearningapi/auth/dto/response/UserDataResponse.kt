@@ -1,6 +1,6 @@
 package com.serey.karpiaelearningapi.auth.dto.response
 
-data class AdminLoginResponse(
+data class UserDataResponse(
     val userId: Long,
     val adminId: Long,
     val username: String,
@@ -8,9 +8,4 @@ data class AdminLoginResponse(
     val firstName: String,
     val lastName: String,
     val phoneNumber: String? = null,
-    val message : String,
-    val accessToken: String,
-    val refreshToken: String,
-    val tokenType: String = "Bearer",
-    val expiresIn: Long
 )

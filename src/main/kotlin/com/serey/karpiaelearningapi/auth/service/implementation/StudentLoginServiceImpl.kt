@@ -1,20 +1,20 @@
 package com.serey.karpiaelearningapi.auth.service.implementation
 
 import com.serey.karpiaelearningapi.auth.dto.request.StudentLoginRequest
-import com.serey.karpiaelearningapi.auth.dto.response.StudentLoginResponse
+import com.serey.karpiaelearningapi.auth.dto.response.BaseAuthResponse
+import com.serey.karpiaelearningapi.auth.dto.response.TokenDataResponse
+import com.serey.karpiaelearningapi.auth.dto.response.UserDataResponse
 import com.serey.karpiaelearningapi.auth.security.JwtProperties
 import com.serey.karpiaelearningapi.auth.security.JwtService
 import com.serey.karpiaelearningapi.auth.service.RefreshTokenService
 import com.serey.karpiaelearningapi.auth.service.StudentLoginService
 import com.serey.karpiaelearningapi.role.repository.RoleRepository
 import com.serey.karpiaelearningapi.shared.exception.AuthenticationException
-import com.serey.karpiaelearningapi.shared.exception.ForbiddenException
+import com.serey.karpiaelearningapi.shared.exception.AccessDeniedException
 import com.serey.karpiaelearningapi.shared.exception.ResourceNotFoundException
 import com.serey.karpiaelearningapi.user.repository.StudentRepository
 import com.serey.karpiaelearningapi.user.repository.UserRepository
 import com.serey.karpiaelearningapi.user.repository.UserRoleRepository
-import jdk.internal.joptsimple.internal.Messages.message
-import org.springframework.beans.factory.annotation.Value
 import org.springframework.security.crypto.password.PasswordEncoder
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -34,7 +34,7 @@ class StudentLoginServiceImpl(
     @Transactional
     override fun studentLogin(
         request: StudentLoginRequest
-    ): StudentLoginResponse {
+    ): BaseAuthResponse {
         val email = request.email.trim().lowercase()
         val user = userRepository.findByEmail(email) ?:
         throw AuthenticationException("Email is wrong!")
@@ -58,7 +58,7 @@ class StudentLoginServiceImpl(
         )
 
         if (!hasStudentRole) {
-            throw ForbiddenException(
+            throw AccessDeniedException(
                 "You do not have permission to access this resource."
             )
         }
@@ -75,19 +75,22 @@ class StudentLoginServiceImpl(
         )
         val refreshToken = refreshTokenService.createRefreshToken(user)
 
-        return StudentLoginResponse(
-            userId = requireNotNull(user.id),
-            studentId = requireNotNull(student.id),
-            username = user.username,
-            email = user.email,
-            firstName = student.firstName,
-            lastName = student.lastName,
-            phoneNumber = student.phoneNumber,
-            message = "Student login successful!",
-            accessToken = accessToken,
-            refreshToken = refreshToken,
-            tokenType = "Bearer",
-            expiresIn = jwtProperties.accessTokenExpiration
+        return BaseAuthResponse(
+            UserDataResponse(
+                userId = requireNotNull(user.id),
+                adminId = requireNotNull(user.id),
+                username = user.username,
+                email = user.email,
+                firstName = student.firstName,
+                lastName = student.lastName,
+                phoneNumber = student.phoneNumber,
+            ),
+            TokenDataResponse(
+                accessToken = accessToken,
+                refreshToken = refreshToken,
+                tokenType = "Bearer",
+                expiresIn = jwtProperties.accessTokenExpiration
+            )
         )
     }
 }
