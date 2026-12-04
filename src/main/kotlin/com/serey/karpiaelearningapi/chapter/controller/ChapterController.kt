@@ -25,12 +25,12 @@ class ChapterController(
     private val chapterService: ChapterService
 ) {
     @PreAuthorize("hasRole('ADMIN')")
-    @PostMapping("/courses/{courseId}/chapters")
+    @PostMapping("/courses/{id}/chapters")
     fun createChapter(
-        @PathVariable courseId: Long,
+        @PathVariable id: Long,
         @Valid @RequestBody request: CreateChapterRequest
     ): ResponseEntity<ApiResponse<ChapterResponse>>{
-        val chapter = chapterService.createChapter(courseId, request)
+        val chapter = chapterService.createChapter(id, request)
         return ResponseEntity
             .status(HttpStatus.CREATED)
             .body(
@@ -43,11 +43,11 @@ class ChapterController(
     }
 
     @PreAuthorize("hasAnyRole('ADMIN', 'STUDENT')")
-    @GetMapping("/courses/{courseId}/chapters")
+    @GetMapping("/courses/{id}/chapters")
     fun getChaptersByCourseId(
-        @PathVariable courseId: Long
+        @PathVariable id: Long
     ): ResponseEntity<ApiResponse<List<ChapterResponse>>> {
-        val chapters = chapterService.getChaptersByCourseId(courseId)
+        val chapters = chapterService.getChaptersByCourseId(id)
         return ResponseEntity
             .status(HttpStatus.OK)
         .body(
@@ -60,11 +60,11 @@ class ChapterController(
     }
 
     @PreAuthorize("hasAnyRole('ADMIN', 'STUDENT')")
-    @GetMapping("/chapters/{chapterId}")
+    @GetMapping("/chapters/{id}")
     fun getChapterById(
-        @PathVariable chapterId: Long
+        @PathVariable id: Long
     ): ResponseEntity<ApiResponse<ChapterResponse>> {
-        val chapter = chapterService.getChapterById(chapterId)
+        val chapter = chapterService.getChapterById(id)
         return ResponseEntity
             .status(HttpStatus.OK)
             .body(
@@ -77,12 +77,12 @@ class ChapterController(
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @PutMapping("/chapters/update/{chapterId}")
+    @PutMapping("/chapters/update/{id}")
     fun updateChapterById(
-        @PathVariable chapterId: Long,
+        @PathVariable id: Long,
         @Valid @RequestBody request: UpdateChapterRequest
     ): ResponseEntity<ApiResponse<ChapterResponse>> {
-        val chapter = chapterService.updateChapter(chapterId, request)
+        val chapter = chapterService.updateChapter(id, request)
         return ResponseEntity
             .status(HttpStatus.OK)
             .body(
@@ -95,11 +95,11 @@ class ChapterController(
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @DeleteMapping("/chapters/delete/{chapterId}")
+    @DeleteMapping("/chapters/delete/{id}")
     fun deleteChapter(
-        @PathVariable chapterId: Long,
+        @PathVariable id: Long,
     ): ResponseEntity<ApiResponse<Nothing>> {
-        val chapter = chapterService.deleteChapter(chapterId)
+        val chapter = chapterService.deleteChapter(id)
         return ResponseEntity
             .status(HttpStatus.OK)
         .body(

@@ -19,3 +19,6 @@ spring:
       issuer: http://localhost:8080
       access-token-expiration: 9000
       refresh-token-expiration: 6000
+
+  mvc:
+    throw-exception-if-no-handle-found: true

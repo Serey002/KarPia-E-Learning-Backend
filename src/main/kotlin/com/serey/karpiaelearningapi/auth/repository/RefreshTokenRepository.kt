@@ -20,4 +20,6 @@ interface RefreshTokenRepository: JpaRepository<RefreshTokenEntity, Long> {
 
     fun findAllByUser_IdAndRevokedAtIsNull(userId: Long): List<RefreshTokenEntity>
     fun existsByTokenHash(tokenHash: String): Boolean
+
+    fun deleteAllByUser_Id(userId: Long)
 }

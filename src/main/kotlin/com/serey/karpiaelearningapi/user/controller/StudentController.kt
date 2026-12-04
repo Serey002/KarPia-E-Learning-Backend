@@ -1,0 +1,123 @@
+package com.serey.karpiaelearningapi.user.controller
+
+import com.serey.karpiaelearningapi.auth.dto.request.StudentRegisterRequest
+import com.serey.karpiaelearningapi.auth.dto.response.StudentRegisterResponse
+import com.serey.karpiaelearningapi.shared.Appconstants
+import com.serey.karpiaelearningapi.shared.response.ApiResponse
+import com.serey.karpiaelearningapi.user.dto.request.StudentCreateRequest
+import com.serey.karpiaelearningapi.user.dto.request.StudentUpdateRequest
+import com.serey.karpiaelearningapi.user.dto.respone.StudentResponse
+import com.serey.karpiaelearningapi.user.entity.StudentEntity
+import com.serey.karpiaelearningapi.user.entity.UserEntity
+import com.serey.karpiaelearningapi.user.repository.StudentRepository
+import com.serey.karpiaelearningapi.user.service.StudentService
+import jakarta.validation.Valid
+import org.springframework.data.domain.Page
+import org.springframework.http.HttpStatus
+import org.springframework.http.ResponseEntity
+import org.springframework.security.access.prepost.PreAuthorize
+import org.springframework.web.bind.annotation.DeleteMapping
+import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PathVariable
+import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.PutMapping
+import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RequestParam
+import org.springframework.web.bind.annotation.RestController
+
+@RestController
+@RequestMapping(Appconstants.MAIN_PATH+"/students")
+class StudentController(
+    val studentService: StudentService
+) {
+
+    @PostMapping("/create")
+    @PreAuthorize("hasRole('ADMIN')")
+    fun createStudent(
+        @Valid @RequestBody request: StudentCreateRequest
+    ): ResponseEntity<ApiResponse<StudentResponse>> {
+
+        val response = studentService.createStudent(request)
+
+        return ResponseEntity
+            .status(HttpStatus.CREATED)
+            .body(
+                ApiResponse.success(
+                    message = "Student created successfully.",
+                    data = response
+                )
+            )
+    }
+
+    @GetMapping
+    @PreAuthorize("hasRole('ADMIN')")
+    fun getAllStudents(
+        @RequestParam(required = false) keyword: String?,
+        @RequestParam(defaultValue = "0") page: Int,
+        @RequestParam(defaultValue = "10") size: Int
+    ): ResponseEntity<ApiResponse<Page<StudentResponse>>> {
+
+        val response = studentService.getAllStudents(
+            keyword = keyword,
+            page = page,
+            size = size
+        )
+
+        return ResponseEntity.ok(
+            ApiResponse.success(
+                message = "Students retrieved successfully.",
+                data = response
+            )
+        )
+    }
+
+    @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    fun getStudentById(
+        @PathVariable id: Long
+    ): ResponseEntity<ApiResponse<StudentResponse>> {
+
+        val response = studentService.getStudentById(id)
+
+        return ResponseEntity.ok(
+            ApiResponse.success(
+                message = "Student retrieved successfully.",
+                data = response
+            )
+        )
+    }
+
+    @PutMapping("/update/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    fun updateStudent(
+        @PathVariable id: Long,
+        @Valid @RequestBody request: StudentUpdateRequest
+    ): ResponseEntity<ApiResponse<StudentResponse>> {
+
+        val response = studentService.updateStudent(id, request)
+
+        return ResponseEntity.ok(
+            ApiResponse.success(
+                message = "Student updated successfully.",
+                data = response
+            )
+        )
+    }
+
+    @DeleteMapping("/delete/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
+    fun deleteStudent(
+        @PathVariable id: Long
+    ): ResponseEntity<ApiResponse<Nothing>> {
+
+        studentService.deleteStudent(id)
+
+        return ResponseEntity.ok(
+            ApiResponse.success(
+                message = "Student deleted successfully."
+            )
+        )
+    }
+
+}
