@@ -162,7 +162,6 @@ class StudentServiceImpl(
         refreshTokenRepository.deleteAllByUser_Id(userId)
         userRoleRepository.deleteAllByUser_Id(requireNotNull(user.id))
         studentRepository.delete(student)
-
         userRepository.delete(user)
     }
 
