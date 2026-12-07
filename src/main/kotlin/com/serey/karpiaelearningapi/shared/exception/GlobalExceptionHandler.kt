@@ -9,11 +9,65 @@ import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 import org.springframework.security.access.AccessDeniedException
+import org.springframework.security.authorization.AuthorizationDeniedException
 import org.springframework.web.servlet.NoHandlerFoundException
 import org.springframework.web.servlet.resource.NoResourceFoundException
 
 @RestControllerAdvice
 class GlobalExceptionHandler {
+
+    @ExceptionHandler(AccessDeniedException::class)
+    fun handleForbiddenException(
+        e: AccessDeniedException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.FORBIDDEN)
+            .body(
+                ApiResponse.failure(
+                    message = "You are not have permission to perform this action",
+                )
+            )
+    }
+
+    @ExceptionHandler(AuthorizationDeniedException::class)
+    fun handleAuthorizationException(
+        e: AuthorizationDeniedException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.FORBIDDEN)
+            .body(
+                ApiResponse.failure(
+                    message = e.message ?: "You are not have permission to perform this action",
+                )
+            )
+    }
+
+    @ExceptionHandler(AuthenticationException::class)
+    fun handleAuthenticationException(
+        e: AuthenticationException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.UNAUTHORIZED)
+            .body(
+                ApiResponse.failure(
+                    message = e.message ?: "Authentication error",
+                )
+            )
+    }
+
+    @ExceptionHandler(NoResourceFoundException::class)
+    fun handleNoResourceException(
+        e: NoResourceFoundException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.NOT_FOUND)
+            .body(
+                ApiResponse.failure(
+                    message = e.message ?: "Resource not found",
+                )
+            )
+    }
+
     @ExceptionHandler(ResourceNotFoundException::class)
     fun handleResourceNotFoundException(e: ResourceNotFoundException):
             ResponseEntity<ApiResponse<Nothing>> {
@@ -103,45 +157,6 @@ class GlobalExceptionHandler {
             .body(
                 ApiResponse.failure(
                     message = e.message ?: "Username already exists",
-                )
-            )
-    }
-
-    @ExceptionHandler(AuthenticationException::class)
-    fun handleAuthenticationException(
-        e: AuthenticationException
-    ): ResponseEntity<ApiResponse<Nothing>> {
-        return ResponseEntity
-            .status(HttpStatus.UNAUTHORIZED)
-            .body(
-                ApiResponse.failure(
-                    message = e.message ?: "Authentication error",
-                )
-            )
-    }
-
-    @ExceptionHandler(AccessDeniedException::class)
-    fun handleForbiddenException(
-        e: AccessDeniedException
-    ): ResponseEntity<ApiResponse<Nothing>> {
-        return ResponseEntity
-            .status(HttpStatus.FORBIDDEN)
-            .body(
-                ApiResponse.failure(
-                    message = "You are not have permission to perform this action",
-                )
-            )
-    }
-
-    @ExceptionHandler(NoResourceFoundException::class)
-    fun handleNoResourceException(
-        e: NoResourceFoundException
-    ): ResponseEntity<ApiResponse<Nothing>> {
-        return ResponseEntity
-            .status(HttpStatus.NOT_FOUND)
-            .body(
-                ApiResponse.failure(
-                    message = e.message ?: "Resource not found",
                 )
             )
     }

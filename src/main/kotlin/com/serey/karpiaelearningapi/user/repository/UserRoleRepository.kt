@@ -11,6 +11,5 @@ interface UserRoleRepository: JpaRepository<UserRoleEntity, UserRoleId> {
     fun findAllByUser_Id(userId: Long): List<UserRoleEntity>
     fun findAllByRole_Id(roleId: Long): List<UserRoleEntity>
     fun existsByUser_IdAndRole_Id(userId: Long, roleId: Long): Boolean
-    fun findAllByUser_Id(userId: String): List<UserRoleEntity>
     fun deleteAllByUser_Id(userId: Long)
 }

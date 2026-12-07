@@ -16,7 +16,8 @@ import org.springframework.web.bind.annotation.RestController
 class UserController(
     private val userService: UserService
 ) {
-    @PreAuthorize("hasAnyRole('STUDENT','ADMIN')")
+
+    @PreAuthorize("hasAuthority('PROFILE_READ')")
     @GetMapping("/me")
     fun getMyProfile(): ResponseEntity<ApiResponse<UserProfileResponse>> {
         val profile = userService.getMyProfile()

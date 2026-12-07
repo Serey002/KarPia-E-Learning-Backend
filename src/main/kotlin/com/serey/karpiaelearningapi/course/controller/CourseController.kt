@@ -64,7 +64,7 @@ class CourseController(
                 )
             )
     }
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('COURSE_CREATE')")
     @PostMapping("/create")
     fun createCourse(
         @Valid @RequestBody request: CreateCourseRequest
@@ -81,7 +81,7 @@ class CourseController(
             )
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('COURSE_UPDATE')")
     @PutMapping("/update/{id}")
     fun updateCourse(
         @PathVariable id: Long,
@@ -100,7 +100,7 @@ class CourseController(
             )
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('COURSE_DELETE')")
     @DeleteMapping("/delete/{id}")
     fun deleteCourse(
         @PathVariable id: Long

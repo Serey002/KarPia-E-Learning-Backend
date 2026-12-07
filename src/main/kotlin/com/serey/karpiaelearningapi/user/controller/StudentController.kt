@@ -32,8 +32,8 @@ class StudentController(
     val studentService: StudentService
 ) {
 
+    @PreAuthorize("hasAuthority('STUDENT_CREATE')")
     @PostMapping("/create")
-    @PreAuthorize("hasRole('ADMIN')")
     fun createStudent(
         @Valid @RequestBody request: StudentCreateRequest
     ): ResponseEntity<ApiResponse<StudentResponse>> {
@@ -50,8 +50,8 @@ class StudentController(
             )
     }
 
+    @PreAuthorize("hasAuthority('STUDENT_READ')")
     @GetMapping
-    @PreAuthorize("hasRole('ADMIN')")
     fun getAllStudents(
         @RequestParam(required = false) keyword: String?,
         @RequestParam(defaultValue = "0") page: Int,
@@ -72,8 +72,8 @@ class StudentController(
         )
     }
 
+    @PreAuthorize("hasAuthority('STUDENT_READ')")
     @GetMapping("/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
     fun getStudentById(
         @PathVariable id: Long
     ): ResponseEntity<ApiResponse<StudentResponse>> {
@@ -88,8 +88,8 @@ class StudentController(
         )
     }
 
+    @PreAuthorize("hasAuthority('STUDENT_UPDATE')")
     @PutMapping("/update/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
     fun updateStudent(
         @PathVariable id: Long,
         @Valid @RequestBody request: StudentUpdateRequest
@@ -105,8 +105,8 @@ class StudentController(
         )
     }
 
+    @PreAuthorize("hasAuthority('STUDENT_DELETE')")
     @DeleteMapping("/delete/{id}")
-    @PreAuthorize("hasRole('ADMIN')")
     fun deleteStudent(
         @PathVariable id: Long
     ): ResponseEntity<ApiResponse<Nothing>> {

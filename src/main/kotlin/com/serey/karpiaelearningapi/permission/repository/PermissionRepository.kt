@@ -8,7 +8,6 @@ import java.util.Optional
 
 @Repository
 interface PermissionRepository: JpaRepository<PermissionEntity, Long> {
-
     fun findByName(name: String): Optional<PermissionEntity>
     fun existsByName(name: String): Boolean
 }

@@ -24,7 +24,7 @@ import org.springframework.web.bind.annotation.RestController
 class ChapterController(
     private val chapterService: ChapterService
 ) {
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('CHAPTER_CREATE')")
     @PostMapping("/courses/{id}/chapters")
     fun createChapter(
         @PathVariable id: Long,
@@ -42,7 +42,7 @@ class ChapterController(
             )
     }
 
-    @PreAuthorize("hasAnyRole('ADMIN', 'STUDENT')")
+    @PreAuthorize("hasAuthority('CHAPTER_READ')")
     @GetMapping("/courses/{id}/chapters")
     fun getChaptersByCourseId(
         @PathVariable id: Long
@@ -59,7 +59,7 @@ class ChapterController(
         )
     }
 
-    @PreAuthorize("hasAnyRole('ADMIN', 'STUDENT')")
+    @PreAuthorize("hasAuthority('CHAPTER_UPDATE')")
     @GetMapping("/chapters/{id}")
     fun getChapterById(
         @PathVariable id: Long
@@ -76,7 +76,7 @@ class ChapterController(
             )
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('CHAPTER_UPDATE')")
     @PutMapping("/chapters/update/{id}")
     fun updateChapterById(
         @PathVariable id: Long,
@@ -94,7 +94,7 @@ class ChapterController(
             )
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('CHAPTER_DELETE')")
     @DeleteMapping("/chapters/delete/{id}")
     fun deleteChapter(
         @PathVariable id: Long,

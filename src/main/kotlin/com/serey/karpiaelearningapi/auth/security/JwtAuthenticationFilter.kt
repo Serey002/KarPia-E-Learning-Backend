@@ -1,5 +1,6 @@
 package com.serey.karpiaelearningapi.auth.security
 
+import com.serey.karpiaelearningapi.permission.service.PermissionService
 import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest
 import jakarta.servlet.http.HttpServletResponse
@@ -11,7 +12,8 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.web.filter.OncePerRequestFilter
 
 class JwtAuthenticationFilter(
-    private val jwtService: JwtService
+    private val jwtService: JwtService,
+    private val permissionService: PermissionService,
 ): OncePerRequestFilter() {
     override fun doFilterInternal(
         request: HttpServletRequest,
@@ -42,16 +44,24 @@ class JwtAuthenticationFilter(
             val email = jwt.getClaimAsString("email") ?:
             throw IllegalArgumentException("Email claim is missing")
             val roles = jwt.getClaimAsStringList("roles") ?: emptyList()
+            val permissions = permissionService.getPermissionByUserId(requireNotNull(userId))
             val authenticatedUser = AuthenticatedUser(
                 userId = userId,
                 email = email,
                 roles = roles,
+                permissions = permissions,
             )
 
-            val authorities = roles.map { role ->
-                SimpleGrantedAuthority(
-                    if (role.startsWith("ROLE_")) role else "ROLE_$role"
-                )
+            val authorities = buildList {
+                roles.forEach { role ->
+                    SimpleGrantedAuthority(
+                        if (role.startsWith("ROLE_")) role else "ROLE_$role"
+                    )
+                }
+
+                permissions.forEach { permission ->
+                    add(SimpleGrantedAuthority(permission))
+                }
             }
 
             val authentication = UsernamePasswordAuthenticationToken(

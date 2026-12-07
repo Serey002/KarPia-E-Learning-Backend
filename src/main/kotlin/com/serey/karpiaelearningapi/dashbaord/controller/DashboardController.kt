@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RestController
 class DashboardController(
     private val dashboardService: DashboardService
 ) {
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('DASHBOARD_READ')")
     @GetMapping()
     fun getDashboardStatistics(): ResponseEntity<ApiResponse<DashboardStatisticsResponse>> {
         val dashboardStatistics = dashboardService.getDashboardStatistics()

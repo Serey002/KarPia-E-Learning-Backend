@@ -57,7 +57,7 @@ class CategoryController(
             )
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('CATEGORY_CREATE')")
     @PostMapping("/create")
     fun createCategory(
         @Valid @RequestBody request: CreateCategoryRequest
@@ -74,7 +74,7 @@ class CategoryController(
             )
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('CATEGORY_UPDATE')")
     @PutMapping("/update/{id}")
     fun updateCategory(
         @PathVariable id: Long,
@@ -92,7 +92,7 @@ class CategoryController(
             )
     }
 
-    @PreAuthorize("hasRole('ADMIN')")
+    @PreAuthorize("hasAuthority('CATEGORY_DELETE')")
     @DeleteMapping("/delete/{id}")
     fun deleteCategory(
         @PathVariable id: Long

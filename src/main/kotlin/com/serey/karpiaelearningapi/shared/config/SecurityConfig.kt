@@ -2,6 +2,7 @@ package com.serey.karpiaelearningapi.shared.config
 
 import com.serey.karpiaelearningapi.auth.security.JwtAuthenticationFilter
 import com.serey.karpiaelearningapi.auth.security.JwtService
+import com.serey.karpiaelearningapi.permission.service.PermissionService
 import com.serey.karpiaelearningapi.shared.Appconstants
 import jakarta.servlet.DispatcherType
 import jakarta.servlet.http.HttpServletResponse
@@ -23,10 +24,11 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource
 class SecurityConfig(
     private val jwtService: JwtService,
     private val authenticationEntryPoint: RestAuthenticationEntryPoint,
-    private val accessDeniedHandler: RestAccessDeniedHandler
+    private val accessDeniedHandler: RestAccessDeniedHandler,
+    private val permissionService: PermissionService
 ){
 
-    val jwtAuthenticationFilter = JwtAuthenticationFilter(jwtService)
+    val jwtAuthenticationFilter = JwtAuthenticationFilter(jwtService, permissionService)
 
     @Bean
     fun securityFilterChain(http: HttpSecurity): SecurityFilterChain {
