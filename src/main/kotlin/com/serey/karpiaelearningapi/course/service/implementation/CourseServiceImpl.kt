@@ -70,7 +70,7 @@ class CourseServiceImpl(
             slug = slug,
             description = request.description,
             thumbnailUrl = request.thumbnailUrl,
-            status = CourseStatus.DRAFT,
+            status = CourseStatus.PUBLISHED,
             language = request.language,
             skillLevel = request.skillLevel,
         )

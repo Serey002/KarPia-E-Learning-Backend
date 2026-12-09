@@ -20,8 +20,8 @@ spring:
     jwt:
       secret: ${SECURITY_JWT_SECRET}
       issuer: http://localhost:8080
-      access-token-expiration: 9000
-      refresh-token-expiration: 6000
+      access-token-expiration: 86400
+      refresh-token-expiration: 604800
 
   mvc:
     throw-exception-if-no-handle-found: true
