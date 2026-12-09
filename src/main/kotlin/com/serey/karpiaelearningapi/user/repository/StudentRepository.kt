@@ -21,8 +21,8 @@ interface StudentRepository: JpaRepository<StudentEntity, Long> {
             FROM StudentEntity s
             WHERE (
                 COALESCE(:keyword, '') = ''
-                OR LOWER(s.firstName) LIKE LOWER(CONCAT('%', :keyword, '%'))
-                OR LOWER(s.lastName) LIKE LOWER(CONCAT('%', :keyword, '%'))
+                OR LOWER(s.firstName) LIKE LOWER(CONCAT('%', CAST(:keyword AS string), '%'))
+                OR LOWER(s.lastName) LIKE LOWER(CONCAT('%', CAST(:keyword AS string), '%'))
             )
         """,
         countQuery = """
@@ -30,8 +30,8 @@ interface StudentRepository: JpaRepository<StudentEntity, Long> {
             FROM StudentEntity s
             WHERE (
                 :keyword IS NULL
-                OR LOWER(s.firstName) LIKE LOWER(CONCAT('%', :keyword, '%'))
-                OR LOWER(s.lastName) LIKE LOWER(CONCAT('%', :keyword, '%'))
+                OR LOWER(s.firstName) LIKE LOWER(CONCAT('%', CAST(:keyword AS string), '%'))
+                OR LOWER(s.lastName) LIKE LOWER(CONCAT('%', CAST(:keyword AS string), '%'))
             )
         """
     )
