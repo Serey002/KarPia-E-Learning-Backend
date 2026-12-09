@@ -5,5 +5,5 @@ import com.serey.karpiaelearningapi.user.dto.respone.UserProfileResponse
 
 interface UserService {
     fun getMyProfile(): UserProfileResponse
-    fun updateProfile(userId: Long, request: UserUpdateProfileRequest): UserProfileResponse
+    fun updateProfile(request: UserUpdateProfileRequest): UserProfileResponse
 }

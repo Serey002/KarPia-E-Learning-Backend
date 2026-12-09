@@ -39,4 +39,6 @@ interface StudentRepository: JpaRepository<StudentEntity, Long> {
         @Param("keyword") keyword: String?,
         pageable: Pageable,
     ): Page<StudentEntity>
+
+    fun existsByPhoneNumberAndIdNot(phoneNumber: String, id: Long): Boolean
 }
