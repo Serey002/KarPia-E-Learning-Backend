@@ -2,6 +2,7 @@ package com.serey.karpiaelearningapi.course.service.implementation
 
 import com.serey.karpiaelearningapi.auth.security.AuthenticatedUser
 import com.serey.karpiaelearningapi.category.repository.CategoryRepository
+import com.serey.karpiaelearningapi.chapter.repository.ChapterRepository
 import com.serey.karpiaelearningapi.course.dto.request.CreateCourseRequest
 import com.serey.karpiaelearningapi.course.dto.request.UpdateCourseRequest
 import com.serey.karpiaelearningapi.course.dto.response.CourseResponse
@@ -9,6 +10,7 @@ import com.serey.karpiaelearningapi.course.entity.CourseEntity
 import com.serey.karpiaelearningapi.course.repository.CourseRepository
 import com.serey.karpiaelearningapi.course.service.CourseService
 import com.serey.karpiaelearningapi.shared.enum.CourseStatus
+import com.serey.karpiaelearningapi.shared.exception.BusinessException
 import com.serey.karpiaelearningapi.shared.exception.ResourceNotFoundException
 import com.serey.karpiaelearningapi.user.repository.AdminRepository
 import org.springframework.data.domain.Page
@@ -23,7 +25,8 @@ import org.springframework.transaction.annotation.Transactional
 class CourseServiceImpl(
     private val courseRepository: CourseRepository,
     private val categoryRepository: CategoryRepository,
-    private val adminRepository: AdminRepository
+    private val adminRepository: AdminRepository,
+    private val chapterRepository: ChapterRepository,
 ): CourseService {
     override fun getAllCourses(keyword: String?, categoryId: Long?, page: Int, size: Int): Page<CourseResponse> {
         val pageable = PageRequest.of(
@@ -102,6 +105,11 @@ class CourseServiceImpl(
 
     override fun deleteCourse(id: Long) {
         val course = findCourseById(id)
+        if (chapterRepository.existsByCourseId(id)) {
+            throw BusinessException(
+                "Cannot delete this course because it still has chapters"
+            )
+        }
         courseRepository.delete(course)
     }
 

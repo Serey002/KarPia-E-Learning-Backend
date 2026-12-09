@@ -160,4 +160,17 @@ class GlobalExceptionHandler {
                 )
             )
     }
+
+    @ExceptionHandler(BusinessException::class)
+    fun handleBusinessException(
+        e: BusinessException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.BAD_REQUEST)
+        .body(
+            ApiResponse.failure(
+                message = e.message ?: "An unexpected error occurred",
+            )
+        )
+    }
 }
