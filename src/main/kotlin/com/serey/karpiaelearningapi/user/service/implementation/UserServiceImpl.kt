@@ -2,6 +2,7 @@ package com.serey.karpiaelearningapi.user.service.implementation
 
 import com.serey.karpiaelearningapi.auth.security.AuthenticatedUser
 import com.serey.karpiaelearningapi.shared.exception.ResourceNotFoundException
+import com.serey.karpiaelearningapi.user.dto.request.UserUpdateProfileRequest
 import com.serey.karpiaelearningapi.user.dto.respone.UserProfileResponse
 import com.serey.karpiaelearningapi.user.repository.AdminRepository
 import com.serey.karpiaelearningapi.user.repository.StudentRepository
@@ -59,6 +60,10 @@ class UserServiceImpl(
 
             else -> throw IllegalArgumentException("Unsupported user role")
         }
+    }
+
+    override fun updateProfile(userId: Long, request: UserUpdateProfileRequest): UserProfileResponse {
+        TODO("Not yet implemented")
     }
 
 

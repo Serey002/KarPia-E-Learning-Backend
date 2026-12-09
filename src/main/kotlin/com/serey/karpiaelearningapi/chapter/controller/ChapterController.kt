@@ -59,7 +59,7 @@ class ChapterController(
         )
     }
 
-    @PreAuthorize("hasAuthority('CHAPTER_UPDATE')")
+    @PreAuthorize("hasAuthority('CHAPTER_READ')")
     @GetMapping("/chapters/{id}")
     fun getChapterById(
         @PathVariable id: Long

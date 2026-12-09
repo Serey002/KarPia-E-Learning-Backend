@@ -53,7 +53,6 @@ class SecurityConfig(
                 it.requestMatchers(
                     HttpMethod.GET,
                     Appconstants.MAIN_PATH+"/courses",
-                    Appconstants.MAIN_PATH+"/courses/**"
                 ).permitAll()
                 it.anyRequest().authenticated()
             }

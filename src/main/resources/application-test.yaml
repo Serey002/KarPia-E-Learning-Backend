@@ -3,4 +3,4 @@ spring:
     name: KarPia E-Learning API Test
 
 server:
-  port: 8082
+  port: 8083
