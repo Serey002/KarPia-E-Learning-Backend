@@ -33,6 +33,7 @@ class RefreshTokenController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Token refreshed successfully",
                     data = response
                 )
@@ -53,6 +54,7 @@ class RefreshTokenController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Logout successful",
                     data = response
                 )

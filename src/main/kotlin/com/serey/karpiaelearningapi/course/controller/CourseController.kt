@@ -45,6 +45,7 @@ class CourseController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Courses retrieved successfully",
                     data = courses
                 )
@@ -59,6 +60,7 @@ class CourseController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Course retrieved successfully",
                     data = course
                 )
@@ -75,6 +77,7 @@ class CourseController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 201,
                     message = "Course created successfully",
                     data = course
                 )
@@ -94,6 +97,7 @@ class CourseController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Course updated successfully",
                     data = course
                 )
@@ -111,6 +115,7 @@ class CourseController(
             .body(
                 ApiResponse(
                     success = false,
+                    statusCode = 200,
                     message = "Course deleted successfully",
                     data = null
                 )

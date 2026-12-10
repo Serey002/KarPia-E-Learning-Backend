@@ -25,6 +25,7 @@ class DashboardController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Dashboard statistics retrieved",
                     data = dashboardStatistics
                 )

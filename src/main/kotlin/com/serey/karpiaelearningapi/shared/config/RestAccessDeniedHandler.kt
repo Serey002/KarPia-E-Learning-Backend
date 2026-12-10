@@ -24,6 +24,7 @@ class RestAccessDeniedHandler(
         response.characterEncoding = StandardCharsets.UTF_8.name()
 
         val body = ApiResponse.failure(
+            statusCode = response.status,
             message = "You are not have permission to access this resource.",
         )
         objectMapper.writeValue(response.outputStream, body)

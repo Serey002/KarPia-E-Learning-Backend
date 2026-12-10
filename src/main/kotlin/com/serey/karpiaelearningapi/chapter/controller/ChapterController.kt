@@ -36,6 +36,7 @@ class ChapterController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 201,
                     message = "Created chapter successfully",
                     data = chapter
                 )
@@ -53,6 +54,7 @@ class ChapterController(
         .body(
             ApiResponse(
                 success = true,
+                statusCode = 200,
                 message = "Chapters retrieved successfully",
                 data = chapters
             )
@@ -70,6 +72,7 @@ class ChapterController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Chapter retrieved successfully",
                     data = chapter
                 )
@@ -88,6 +91,7 @@ class ChapterController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Chapter updated successfully",
                     data = chapter
                 )
@@ -105,6 +109,7 @@ class ChapterController(
         .body(
             ApiResponse(
                 success = true,
+                statusCode = 200,
                 message = "Chapter deleted successfully",
                 data = null
             )

@@ -34,7 +34,12 @@ class AuthController(
         return ResponseEntity
             .status(HttpStatus.CREATED)
             .body(
-                response
+                ApiResponse(
+                    success = true,
+                    statusCode = 201,
+                    message = "Student register successful",
+                    data = response
+                )
             )
     }
 
@@ -48,6 +53,7 @@ class AuthController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Successfully logged in.",
                     data = response
                 )
@@ -64,6 +70,7 @@ class AuthController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Successfully logged in.",
                     data = response
                 )

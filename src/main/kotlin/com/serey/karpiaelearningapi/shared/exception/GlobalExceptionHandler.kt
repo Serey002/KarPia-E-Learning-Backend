@@ -24,6 +24,7 @@ class GlobalExceptionHandler {
             .status(HttpStatus.FORBIDDEN)
             .body(
                 ApiResponse.failure(
+                    statusCode = 403,
                     message = "You are not have permission to perform this action",
                 )
             )
@@ -37,6 +38,7 @@ class GlobalExceptionHandler {
             .status(HttpStatus.FORBIDDEN)
             .body(
                 ApiResponse.failure(
+                    statusCode = 403,
                     message = e.message ?: "You are not have permission to perform this action",
                 )
             )
@@ -50,6 +52,7 @@ class GlobalExceptionHandler {
             .status(HttpStatus.UNAUTHORIZED)
             .body(
                 ApiResponse.failure(
+                    statusCode = 401,
                     message = e.message ?: "Authentication error",
                 )
             )
@@ -63,6 +66,7 @@ class GlobalExceptionHandler {
             .status(HttpStatus.NOT_FOUND)
             .body(
                 ApiResponse.failure(
+                    statusCode = 404,
                     message = e.message ?: "Resource not found",
                 )
             )
@@ -74,6 +78,7 @@ class GlobalExceptionHandler {
         return ResponseEntity
             .status(HttpStatus.NOT_FOUND)
             .body(ApiResponse.failure(
+                statusCode = 404,
                 message = e.message ?: "Resource not found",
                 )
             )
@@ -90,6 +95,7 @@ class GlobalExceptionHandler {
             .status(HttpStatus.BAD_REQUEST)
             .body(
                 ApiResponse.failure(
+                    statusCode = 400,
                     message = "Validation failed",
                     errors = errors
                 )
@@ -104,6 +110,7 @@ class GlobalExceptionHandler {
             .status(HttpStatus.BAD_REQUEST)
             .body(
                 ApiResponse.failure(
+                    statusCode = 400,
                     message = e.message ?: "Invalid request",
                 )
             )
@@ -117,6 +124,7 @@ class GlobalExceptionHandler {
             .status(HttpStatus.CONFLICT)
             .body(
                 ApiResponse.failure(
+                    statusCode = 400,
                     message = e.message ?: "Database constraint violation",
                 )
             )
@@ -131,6 +139,7 @@ class GlobalExceptionHandler {
             .status(HttpStatus.INTERNAL_SERVER_ERROR)
             .body(
                 ApiResponse.failure(
+                    statusCode = 500,
                     message = e.message ?: "An unexpected error occurred",
                 )
             )
@@ -143,6 +152,7 @@ class GlobalExceptionHandler {
         return ResponseEntity
             .status(HttpStatus.CONFLICT)
             .body(ApiResponse.failure(
+                statusCode = 409,
                 message = e.message ?: "Resource already exists",
             )
         )
@@ -156,6 +166,7 @@ class GlobalExceptionHandler {
             .status(HttpStatus.CONFLICT)
             .body(
                 ApiResponse.failure(
+                    statusCode = 409,
                     message = e.message ?: "Username already exists",
                 )
             )
@@ -169,6 +180,7 @@ class GlobalExceptionHandler {
             .status(HttpStatus.BAD_REQUEST)
         .body(
             ApiResponse.failure(
+                statusCode = 400,
                 message = e.message ?: "An unexpected error occurred",
             )
         )

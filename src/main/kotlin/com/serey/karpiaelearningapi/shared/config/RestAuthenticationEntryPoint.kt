@@ -24,6 +24,7 @@ class RestAuthenticationEntryPoint(
         response.characterEncoding = StandardCharsets.UTF_8.name()
 
         val body = ApiResponse.failure(
+            statusCode = response.status,
             message = "Authentication required. Please login.",
         )
         objectMapper.writeValue(response.outputStream, body)

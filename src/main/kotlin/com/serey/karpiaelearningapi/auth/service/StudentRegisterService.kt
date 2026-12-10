@@ -8,5 +8,5 @@ import com.serey.karpiaelearningapi.shared.response.ApiResponse
 interface StudentRegisterService {
     fun registerStudent(
         request: StudentRegisterRequest
-    ): ApiResponse<StudentRegisterResponse>
+    ): StudentRegisterResponse
 }

@@ -35,6 +35,7 @@ class CategoryController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Categories retrieved successfully",
                     data = categories
                 )
@@ -51,6 +52,7 @@ class CategoryController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Category retrieved successfully",
                     data = category
                 )
@@ -68,6 +70,7 @@ class CategoryController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 201,
                     message = "Category created successfully",
                     data = category
                 )
@@ -86,6 +89,7 @@ class CategoryController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Category updated successfully",
                     data = category
                 )
@@ -104,6 +108,7 @@ class CategoryController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "Category ${category?.name} deleted successfully",
                     data = null
                 )

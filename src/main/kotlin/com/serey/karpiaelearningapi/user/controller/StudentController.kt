@@ -44,6 +44,7 @@ class StudentController(
             .status(HttpStatus.CREATED)
             .body(
                 ApiResponse.success(
+                    statusCode = 201,
                     message = "Student created successfully.",
                     data = response
                 )
@@ -64,12 +65,15 @@ class StudentController(
             size = size
         )
 
-        return ResponseEntity.ok(
-            ApiResponse.success(
-                message = "Students retrieved successfully.",
-                data = response
+        return ResponseEntity
+            .status(HttpStatus.OK)
+            .body(
+                ApiResponse.success(
+                    statusCode = 200,
+                    message = "Students retrieved successfully.",
+                    data = response
+                )
             )
-        )
     }
 
     @PreAuthorize("hasAuthority('STUDENT_READ')")
@@ -80,8 +84,11 @@ class StudentController(
 
         val response = studentService.getStudentById(id)
 
-        return ResponseEntity.ok(
+        return ResponseEntity
+            .status(HttpStatus.OK)
+        .body(
             ApiResponse.success(
+                statusCode = 200,
                 message = "Student retrieved successfully.",
                 data = response
             )
@@ -97,8 +104,11 @@ class StudentController(
 
         val response = studentService.updateStudent(id, request)
 
-        return ResponseEntity.ok(
+        return ResponseEntity
+            .status(HttpStatus.OK)
+        .body(
             ApiResponse.success(
+                statusCode = 200,
                 message = "Student updated successfully.",
                 data = response
             )
@@ -113,11 +123,14 @@ class StudentController(
 
         studentService.deleteStudent(id)
 
-        return ResponseEntity.ok(
-            ApiResponse.success(
-                message = "Student deleted successfully."
+        return ResponseEntity
+            .status(HttpStatus.OK)
+            .body(
+                ApiResponse.success(
+                    statusCode = 200,
+                    message = "Student deleted successfully."
+                )
             )
-        )
     }
 
 }

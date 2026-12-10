@@ -33,7 +33,7 @@ class StudentRegisterServiceImpl(
     @Transactional
     override fun registerStudent(
         request: StudentRegisterRequest
-    ): ApiResponse<StudentRegisterResponse> {
+    ):StudentRegisterResponse {
         val username = request.username.trim()
         val email = request.email.trim().lowercase()
         val firstName = request.firstName.trim()
@@ -96,10 +96,7 @@ class StudentRegisterServiceImpl(
 
         userRoleRepository.save(userRole)
 
-        return ApiResponse(
-            success = true,
-            message = "Successfully registered new student",
-            data = StudentRegisterResponse(
+        return StudentRegisterResponse(
                 userId = requireNotNull(savedUser.id),
                 studentId = requireNotNull(savedStudent.id),
                 username = savedUser.username,
@@ -109,6 +106,5 @@ class StudentRegisterServiceImpl(
                 phoneNumber = savedStudent.phoneNumber,
                 gender = gender,
             )
-        )
     }
 }

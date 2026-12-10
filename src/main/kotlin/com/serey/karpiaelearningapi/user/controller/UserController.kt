@@ -32,6 +32,7 @@ class UserController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "User profile retrieved successfully",
                     data = profile
                 )
@@ -49,6 +50,7 @@ class UserController(
             .body(
                 ApiResponse(
                     success = true,
+                    statusCode = 200,
                     message = "User profile updated successfully",
                     data = profile
                 )
