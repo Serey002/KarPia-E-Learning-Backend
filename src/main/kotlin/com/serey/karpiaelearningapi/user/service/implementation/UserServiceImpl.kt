@@ -81,8 +81,8 @@ class UserServiceImpl(
             throw DuplicateResourceException("User already exists")
         }
 
-        user.username = username
-        user.gender = request.gender
+        user.username = username ?: user.username
+        user.gender = request.gender ?: user.gender
         user.updatedAt = LocalDateTime.now()
 
         when {
@@ -92,9 +92,9 @@ class UserServiceImpl(
                 if (studentRepository.existsByPhoneNumberAndIdNot(phoneNumber, requireNotNull(student.id))) {
                     throw DuplicateResourceException("Phone number already exists")
                 }
-                student.firstName = firstName
-                student.lastName = lastName
-                student.phoneNumber = phoneNumber
+                student.firstName = firstName ?: student.firstName
+                student.lastName = lastName ?: student.lastName
+                student.phoneNumber = phoneNumber ?: student.phoneNumber
                 studentRepository.save(student)
             }
 
@@ -104,9 +104,9 @@ class UserServiceImpl(
                 if (adminRepository.existsByPhoneNumberAndIdNot(phoneNumber, admin.id)) {
                     throw DuplicateResourceException("Phone number already exists")
                 }
-                admin.firstName = firstName
-                admin.lastName = lastName
-                admin.phoneNumber = phoneNumber
+                admin.firstName = firstName ?: admin.firstName
+                admin.lastName = lastName ?: admin.lastName
+                admin.phoneNumber = phoneNumber ?: admin.phoneNumber
 
                 adminRepository.save(admin)
             }

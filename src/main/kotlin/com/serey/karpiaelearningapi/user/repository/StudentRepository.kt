@@ -40,5 +40,5 @@ interface StudentRepository: JpaRepository<StudentEntity, Long> {
         pageable: Pageable,
     ): Page<StudentEntity>
 
-    fun existsByPhoneNumberAndIdNot(phoneNumber: String, id: Long): Boolean
+    fun existsByPhoneNumberAndIdNot(phoneNumber: String?, id: Long): Boolean
 }

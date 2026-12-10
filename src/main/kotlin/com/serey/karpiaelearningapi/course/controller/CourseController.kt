@@ -111,11 +111,11 @@ class CourseController(
     ): ResponseEntity<ApiResponse<String>> {
         val course = courseService.deleteCourse(id)
         return ResponseEntity
-            .status(HttpStatus.OK)
+            .status(HttpStatus.NO_CONTENT)
             .body(
                 ApiResponse(
                     success = false,
-                    statusCode = 200,
+                    statusCode = 204,
                     message = "Course deleted successfully",
                     data = null
                 )

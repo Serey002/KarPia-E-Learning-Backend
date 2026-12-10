@@ -144,7 +144,7 @@ class StudentServiceImpl(
         student.firstName = request.firstName ?: student.firstName
         student.lastName = request.lastName ?: student.firstName
         student.phoneNumber = phoneNumber ?: student.phoneNumber
-        student.user.gender = request.gender ?: request.gender
+        student.user.gender = request.gender ?: student.user.gender
         student.user.updatedAt = LocalDateTime.now()
 
         val updatedStudent = studentRepository.save(student)

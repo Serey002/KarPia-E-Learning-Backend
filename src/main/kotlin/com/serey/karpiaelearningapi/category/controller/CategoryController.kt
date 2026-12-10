@@ -104,11 +104,11 @@ class CategoryController(
         val category = categoryService.getCategoryById(id)
         categoryService.deleteCategory(id)
         return ResponseEntity
-            .status(HttpStatus.OK)
+            .status(HttpStatus.NO_CONTENT)
             .body(
                 ApiResponse(
                     success = true,
-                    statusCode = 200,
+                    statusCode = 204,
                     message = "Category ${category?.name} deleted successfully",
                     data = null
                 )

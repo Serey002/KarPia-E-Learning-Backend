@@ -124,10 +124,10 @@ class StudentController(
         studentService.deleteStudent(id)
 
         return ResponseEntity
-            .status(HttpStatus.OK)
+            .status(HttpStatus.NO_CONTENT)
             .body(
                 ApiResponse.success(
-                    statusCode = 200,
+                    statusCode = 204,
                     message = "Student deleted successfully."
                 )
             )

@@ -11,5 +11,5 @@ interface UserRepository: JpaRepository<UserEntity, Long> {
     fun findByUsername(username: String): Optional<UserEntity>
     fun existsByEmail(email: String): Boolean
     fun existsByUsername(username: String): Boolean
-    fun existsByUsernameAndIdNot(username: String, id: Long): Boolean
+    fun existsByUsernameAndIdNot(username: String?, id: Long): Boolean
 }

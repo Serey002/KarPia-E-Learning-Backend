@@ -11,5 +11,5 @@ interface AdminRepository: JpaRepository<AdminEntity, Long> {
     fun findByUser_Id(userId: Long?): Optional<AdminEntity>
     fun existsByPhoneNumber(phoneNumber: String): Boolean
 
-    fun existsByPhoneNumberAndIdNot(phoneNumber: String, id: Long): Boolean
+    fun existsByPhoneNumberAndIdNot(phoneNumber: String?, id: Long): Boolean
 }

@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotBlank
 import jakarta.validation.constraints.Size
 
 data class UpdateCourseRequest(
+    @field:NotBlank("Category ID is required")
     val categoryId: Long,
     @field:Size(
         max = 200,
