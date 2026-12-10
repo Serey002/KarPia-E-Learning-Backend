@@ -67,7 +67,7 @@ class GlobalExceptionHandler {
             .body(
                 ApiResponse.failure(
                     statusCode = 404,
-                    message = e.message ?: "Resource not found",
+                    message = "The requested endpoint was not found",
                 )
             )
     }

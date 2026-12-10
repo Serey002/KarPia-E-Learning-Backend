@@ -54,6 +54,11 @@ class SecurityConfig(
                     HttpMethod.GET,
                     Appconstants.MAIN_PATH+"/courses",
                 ).permitAll()
+                it.requestMatchers(
+                    "/swagger-ui/**",
+                    "/swagger-ui.html",
+                    "/v3/api-docs/**",
+                ).permitAll()
                 it.anyRequest().authenticated()
             }
 
@@ -80,7 +85,7 @@ class SecurityConfig(
     @Bean
     fun corsConfigurationSource(): CorsConfigurationSource {
         val configuration = CorsConfiguration()
-        configuration.allowedOrigins = listOf("http://localhost:4200")
+        configuration.allowedOrigins = listOf("http://localhost:4200", "http://localhost:4300")
         configuration.allowedMethods = listOf("GET", "POST", "PUT", "DELETE, OPTIONS")
         configuration.allowedHeaders = listOf("Authorization", "Content-Type", "Accept", "Origin")
         configuration.allowCredentials = true
