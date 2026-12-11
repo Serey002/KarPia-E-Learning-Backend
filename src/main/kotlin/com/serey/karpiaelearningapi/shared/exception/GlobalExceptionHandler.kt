@@ -70,19 +70,19 @@ class GlobalExceptionHandler {
 //            )
 //    }
 
-//    @ExceptionHandler(AuthenticationException::class)
-//    fun handleAuthenticationException(
-//        e: AuthenticationException
-//    ): ResponseEntity<ApiResponse<Nothing>> {
-//        return ResponseEntity
-//            .status(HttpStatus.UNAUTHORIZED)
-//            .body(
-//                ApiResponse.failure(
-//                    statusCode = 401,
-//                    message = e.message ?: "Authentication error",
-//                )
-//            )
-//    }
+    @ExceptionHandler(AuthenticationException::class)
+    fun handleAuthenticationException(
+        e: AuthenticationException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.UNAUTHORIZED)
+            .body(
+                ApiResponse.failure(
+                    statusCode = 401,
+                    message = e.message ?: "Authentication error",
+                )
+            )
+    }
 
     @ExceptionHandler(NoResourceFoundException::class)
     fun handleNoResourceException(
