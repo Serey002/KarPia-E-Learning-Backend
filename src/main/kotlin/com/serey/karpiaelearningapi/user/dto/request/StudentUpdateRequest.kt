@@ -2,6 +2,7 @@ package com.serey.karpiaelearningapi.user.dto.request
 
 import com.serey.karpiaelearningapi.shared.enum.Gender
 import jakarta.validation.constraints.NotBlank
+import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
 
 data class StudentUpdateRequest(
@@ -12,6 +13,10 @@ data class StudentUpdateRequest(
     val lastName: String?,
 
     @field:Size(max = 30)
+    @field:Pattern(
+        regexp = "^[0-9]{8,15}$",
+        message = "Phone number must contain 8 to 15 digits"
+    )
     val phoneNumber: String?,
 
     val gender: Gender?

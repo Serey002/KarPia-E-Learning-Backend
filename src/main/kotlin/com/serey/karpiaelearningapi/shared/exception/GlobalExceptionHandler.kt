@@ -9,7 +9,9 @@ import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 import org.springframework.security.access.AccessDeniedException
+import org.springframework.security.authentication.AnonymousAuthenticationToken
 import org.springframework.security.authorization.AuthorizationDeniedException
+import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.web.servlet.NoHandlerFoundException
 import org.springframework.web.servlet.resource.NoResourceFoundException
 
@@ -20,43 +22,67 @@ class GlobalExceptionHandler {
     fun handleForbiddenException(
         e: AccessDeniedException
     ): ResponseEntity<ApiResponse<Nothing>> {
-        return ResponseEntity
-            .status(HttpStatus.FORBIDDEN)
-            .body(
-                ApiResponse.failure(
-                    statusCode = 403,
-                    message = "You are not have permission to perform this action",
+        val authentication = SecurityContextHolder.getContext().authentication
+        val isAuthenticated = authentication != null
+                && authentication.isAuthenticated
+                && authentication !is AnonymousAuthenticationToken
+
+        return if (!isAuthenticated) {
+            ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(
+                    ApiResponse.failure(
+                        statusCode = 401,
+                        message = "Authentication required. Please login"
+                    )
                 )
-            )
+        } else {
+            ResponseEntity
+                .status(HttpStatus.FORBIDDEN)
+                .body(
+                    ApiResponse.failure(
+                        statusCode = 403,
+                        message = "You don't have permission to access this resource."
+                    )
+                )
+        }
+//        return ResponseEntity
+//            .status(HttpStatus.FORBIDDEN)
+//            .body(
+//                ApiResponse.failure(
+//                    statusCode = 403,
+//                    message = "You are not have permission to perform this action",
+//                )
+//            )
     }
 
-    @ExceptionHandler(AuthorizationDeniedException::class)
-    fun handleAuthorizationException(
-        e: AuthorizationDeniedException
-    ): ResponseEntity<ApiResponse<Nothing>> {
-        return ResponseEntity
-            .status(HttpStatus.FORBIDDEN)
-            .body(
-                ApiResponse.failure(
-                    statusCode = 403,
-                    message = e.message ?: "You are not have permission to perform this action",
-                )
-            )
-    }
+//    @ExceptionHandler(AuthorizationDeniedException::class)
+//    fun handleAuthorizationException(
+//        e: AuthorizationDeniedException
+//    ): ResponseEntity<ApiResponse<Nothing>> {
+//        return ResponseEntity
+//            .status(HttpStatus.FORBIDDEN)
+//            .body(
+//                ApiResponse.failure(
+//                    statusCode = 403,
+//                    message = e.message ?: "You are not have permission to perform this action",
+//                )
+//            )
+//    }
 
-    @ExceptionHandler(AuthenticationException::class)
-    fun handleAuthenticationException(
-        e: AuthenticationException
-    ): ResponseEntity<ApiResponse<Nothing>> {
-        return ResponseEntity
-            .status(HttpStatus.UNAUTHORIZED)
-            .body(
-                ApiResponse.failure(
-                    statusCode = 401,
-                    message = e.message ?: "Authentication error",
-                )
-            )
-    }
+//    @ExceptionHandler(AuthenticationException::class)
+//    fun handleAuthenticationException(
+//        e: AuthenticationException
+//    ): ResponseEntity<ApiResponse<Nothing>> {
+//        return ResponseEntity
+//            .status(HttpStatus.UNAUTHORIZED)
+//            .body(
+//                ApiResponse.failure(
+//                    statusCode = 401,
+//                    message = e.message ?: "Authentication error",
+//                )
+//            )
+//    }
 
     @ExceptionHandler(NoResourceFoundException::class)
     fun handleNoResourceException(

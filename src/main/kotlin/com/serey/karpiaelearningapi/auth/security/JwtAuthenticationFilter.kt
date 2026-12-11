@@ -34,7 +34,7 @@ class JwtAuthenticationFilter(
         try {
             val jwt = jwtService.decodeToken(token)
             val tokenType = jwt.getClaimAsString("token_type")
-            if (tokenType != "bearer"){
+            if (tokenType != "access"){
                 filterChain.doFilter(request, response)
                 return
             }
@@ -54,8 +54,10 @@ class JwtAuthenticationFilter(
 
             val authorities = buildList {
                 roles.forEach { role ->
-                    SimpleGrantedAuthority(
-                        if (role.startsWith("ROLE_")) role else "ROLE_$role"
+                    add(
+                        SimpleGrantedAuthority(
+                            if (role.startsWith("ROLE_")) role else "ROLE_$role"
+                        )
                     )
                 }
 

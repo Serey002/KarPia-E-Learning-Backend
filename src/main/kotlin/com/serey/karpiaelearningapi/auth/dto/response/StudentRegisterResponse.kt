@@ -9,6 +9,6 @@ data class StudentRegisterResponse(
     val email: String,
     val firstName: String,
     val lastName: String,
-    val phoneNumber: String,
+    val phoneNumber: String?,
     val gender: Gender?,
 )
