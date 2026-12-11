@@ -141,6 +141,7 @@ class StudentServiceImpl(
             throw DuplicateResourceException("Phone number already exists.")
         }
 
+        student.user.username = request.username ?: student.user.username
         student.firstName = request.firstName ?: student.firstName
         student.lastName = request.lastName ?: student.firstName
         student.phoneNumber = phoneNumber ?: student.phoneNumber
