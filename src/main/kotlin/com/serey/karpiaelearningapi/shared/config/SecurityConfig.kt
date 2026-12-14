@@ -63,6 +63,11 @@ class SecurityConfig(
                     "/swagger-ui.html",
                     "/v3/api-docs/**",
                 ).permitAll()
+
+                it.requestMatchers(
+                    HttpMethod.POST,
+                    Appconstants.MAIN_PATH+"/contact",
+                )
                 it.anyRequest().permitAll()
             }
 
