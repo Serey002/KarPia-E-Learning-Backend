@@ -47,19 +47,19 @@ class StudentServiceImpl(
 
         if (userRepository.existsByUsername(username)) {
             throw DuplicateResourceException(
-                "Username $username is already taken"
+                "Username $username already exists",
             )
         }
 
         if (userRepository.existsByEmail(email)) {
             DuplicateResourceException(
-                "Email $email is already taken"
+                "Email $email already exists",
             )
         }
 
         if (studentRepository.existsByPhoneNumber(phoneNumber)) {
             throw DuplicateResourceException(
-                "Phone number $phoneNumber is already taken"
+                "Phone number $phoneNumber already exists",
             )
         }
 
