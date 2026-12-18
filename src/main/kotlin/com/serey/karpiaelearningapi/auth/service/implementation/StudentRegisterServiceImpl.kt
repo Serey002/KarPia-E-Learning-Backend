@@ -3,10 +3,12 @@ package com.serey.karpiaelearningapi.auth.service.implementation
 import com.serey.karpiaelearningapi.auth.dto.request.StudentRegisterRequest
 import com.serey.karpiaelearningapi.auth.dto.response.BaseAuthResponse
 import com.serey.karpiaelearningapi.auth.dto.response.StudentRegisterResponse
+import com.serey.karpiaelearningapi.auth.service.OtpService
 import com.serey.karpiaelearningapi.auth.service.StudentRegisterService
 import com.serey.karpiaelearningapi.role.repository.RoleRepository
 import com.serey.karpiaelearningapi.shared.enum.Gender
 import com.serey.karpiaelearningapi.shared.exception.DuplicateResourceException
+import com.serey.karpiaelearningapi.shared.exception.NotVerifiedException
 import com.serey.karpiaelearningapi.shared.exception.ResourceNotFoundException
 import com.serey.karpiaelearningapi.shared.exception.UsernameAlreadyExistException
 import com.serey.karpiaelearningapi.shared.response.ApiResponse
@@ -28,7 +30,8 @@ class StudentRegisterServiceImpl(
     private val studentRepository: StudentRepository,
     private val roleRepository: RoleRepository,
     private val userRoleRepository: UserRoleRepository,
-    private val passwordEncoder: PasswordEncoder
+    private val passwordEncoder: PasswordEncoder,
+    private val otpService: OtpService
 ): StudentRegisterService {
     @Transactional
     override fun registerStudent(
@@ -71,6 +74,12 @@ class StudentRegisterServiceImpl(
                 ResourceNotFoundException("Student role not found!", )
             }
 
+        if (!otpService.isEmailVerified(request.email)) {
+            throw NotVerifiedException(
+                "Please verify your email address before registering.",
+            )
+        }
+
         val password = passwordEncoder.encode(request.password)
 
         val user = UserEntity(
@@ -95,6 +104,7 @@ class StudentRegisterServiceImpl(
         )
 
         userRoleRepository.save(userRole)
+        otpService.removeEmailVerification(request.email)
 
         return StudentRegisterResponse(
                 userId = requireNotNull(savedUser.id),

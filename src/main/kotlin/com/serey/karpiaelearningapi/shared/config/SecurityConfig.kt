@@ -68,6 +68,17 @@ class SecurityConfig(
                     HttpMethod.POST,
                     Appconstants.MAIN_PATH+"/contact",
                 )
+
+                it.requestMatchers(
+                    HttpMethod.POST,
+                    Appconstants.MAIN_PATH+"/auth/otp/**"
+                ).permitAll()
+
+                it.requestMatchers(
+                    HttpMethod.POST,
+                    Appconstants.MAIN_PATH+"/auth/forgot-password"
+                ).permitAll()
+
                 it.anyRequest().permitAll()
             }
 

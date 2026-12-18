@@ -5,6 +5,7 @@ import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import org.springframework.http.converter.HttpMessageNotReadableException
+import org.springframework.mail.MailException
 import org.springframework.web.bind.MethodArgumentNotValidException
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
@@ -210,5 +211,47 @@ class GlobalExceptionHandler {
                 message = e.message ?: "An unexpected error occurred",
             )
         )
+    }
+
+    @ExceptionHandler(OtpCooldownException::class)
+    fun handleOtpCooldownException(
+        e: OtpCooldownException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.TOO_MANY_REQUESTS)
+            .body(
+                ApiResponse.failure(
+                    statusCode = 429,
+                    message = e.message ?: "Otp cooldown error",
+                )
+            )
+    }
+
+    @ExceptionHandler(NotVerifiedException::class)
+    fun handleNotVerifiedException(
+        e: NotVerifiedException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.FORBIDDEN)
+            .body(
+                ApiResponse.failure(
+                    statusCode = 403,
+                    message = e.message ?: "Please verify your account",
+                )
+            )
+    }
+
+    @ExceptionHandler(MailException::class)
+    fun handleMailException(
+        e: MailException
+    ): ResponseEntity<ApiResponse<Nothing>> {
+        return ResponseEntity
+            .status(HttpStatus.SERVICE_UNAVAILABLE)
+            .body(
+                ApiResponse.failure(
+                    statusCode = 503,
+                    message = "Unable to send mail at the moment. Pleases try again later.",
+                )
+            )
     }
 }
