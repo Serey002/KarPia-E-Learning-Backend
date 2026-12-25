@@ -78,7 +78,6 @@ class StudentLoginServiceImpl(
         return BaseAuthResponse(
             UserDataResponse(
                 userId = requireNotNull(user.id),
-                adminId = requireNotNull(user.id),
                 username = user.username,
                 email = user.email,
                 firstName = student.firstName,

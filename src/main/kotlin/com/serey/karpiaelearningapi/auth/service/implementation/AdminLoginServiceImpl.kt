@@ -85,7 +85,6 @@ class AdminLoginServiceImpl(
         return BaseAuthResponse(
             UserDataResponse(
                 userId = requireNotNull(user.id),
-                adminId = requireNotNull(admin.id),
                 username = user.username,
                 email = user.email,
                 firstName = admin.firstName,

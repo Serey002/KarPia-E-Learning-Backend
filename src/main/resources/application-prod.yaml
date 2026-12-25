@@ -3,4 +3,5 @@ spring:
     name: KarPia E-Learning API Prod
 
 server:
-  port: 8082
+  port: 8083
+  address: 0.0.0.0

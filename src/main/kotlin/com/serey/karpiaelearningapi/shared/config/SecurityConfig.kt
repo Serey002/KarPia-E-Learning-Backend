@@ -1,5 +1,6 @@
 package com.serey.karpiaelearningapi.shared.config
 
+import com.serey.karpiaelearningapi.auth.security.GoogleOAuth2SuccessHandler
 import com.serey.karpiaelearningapi.auth.security.JwtAuthenticationFilter
 import com.serey.karpiaelearningapi.auth.security.JwtService
 import com.serey.karpiaelearningapi.permission.service.PermissionService
@@ -25,7 +26,8 @@ class SecurityConfig(
     private val jwtService: JwtService,
     private val authenticationEntryPoint: RestAuthenticationEntryPoint,
     private val accessDeniedHandler: RestAccessDeniedHandler,
-    private val permissionService: PermissionService
+    private val permissionService: PermissionService,
+    private val googleOAuth2SuccessHandler: GoogleOAuth2SuccessHandler
 ){
 
     val jwtAuthenticationFilter = JwtAuthenticationFilter(jwtService, permissionService)
@@ -37,7 +39,7 @@ class SecurityConfig(
             .csrf { it.disable() }
             .sessionManagement {
                 it.sessionCreationPolicy(
-                    SessionCreationPolicy.STATELESS
+                    SessionCreationPolicy.IF_REQUIRED
                 )
             }
             .authorizeHttpRequests {
@@ -79,6 +81,16 @@ class SecurityConfig(
                     Appconstants.MAIN_PATH+"/auth/forgot-password"
                 ).permitAll()
 
+                it.requestMatchers(
+                    HttpMethod.POST,
+                    Appconstants.MAIN_PATH+"/auth/google/link/verify"
+                ).permitAll()
+
+                it.requestMatchers(
+                    HttpMethod.POST,
+                    Appconstants.MAIN_PATH+"/auth/google/exchange"
+                ).permitAll()
+
                 it.anyRequest().permitAll()
             }
 
@@ -99,13 +111,17 @@ class SecurityConfig(
                 UsernamePasswordAuthenticationFilter::class.java
             )
 
+            .oauth2Login {
+                it.successHandler(googleOAuth2SuccessHandler)
+            }
+
         return http.build()
     }
 
     @Bean
     fun corsConfigurationSource(): CorsConfigurationSource {
         val configuration = CorsConfiguration()
-        configuration.allowedOrigins = listOf("http://localhost:4200", "http://localhost:4300")
+        configuration.allowedOrigins = listOf("http://localhost:4200", "http://localhost:4300", "http://localhost:8081")
         configuration.allowedMethods = listOf("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
         configuration.allowedHeaders = listOf("Authorization", "Content-Type", "Accept", "Origin")
         configuration.allowCredentials = true

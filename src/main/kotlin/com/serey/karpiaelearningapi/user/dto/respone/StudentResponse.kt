@@ -10,7 +10,7 @@ data class StudentResponse(
     val email: String,
     val firstName: String,
     val lastName: String,
-    val phoneNumber: String,
+    val phoneNumber: String?,
     val gender: Gender?,
     val active: Boolean,
     val createdAt: LocalDateTime

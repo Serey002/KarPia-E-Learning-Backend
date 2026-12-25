@@ -25,6 +25,8 @@ class UserEntity(
     var email: String,
     @Column(name = "password",nullable = false, length = 255)
     var password: String?,
+    @Column(name = "google_id", unique = true, nullable = true)
+    var googleId: String? = null,
     @Enumerated(EnumType.STRING)
     @Column(name = "gender", length = 20)
     var gender: Gender? = null,

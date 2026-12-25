@@ -12,4 +12,7 @@ interface UserRepository: JpaRepository<UserEntity, Long> {
     fun existsByEmail(email: String): Boolean
     fun existsByUsername(username: String): Boolean
     fun existsByUsernameAndIdNot(username: String?, id: Long): Boolean
+    fun findByGoogleId(googleId: String): UserEntity?
+    fun existsByGoogleId(googleId: String): Boolean
+    fun existsByGoogleIdAndIdNot(googleId: String, userId: Long): Boolean
 }

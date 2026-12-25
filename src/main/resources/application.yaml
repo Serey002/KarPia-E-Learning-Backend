@@ -35,6 +35,18 @@ spring:
       access-token-expiration: 86400
       refresh-token-expiration: 604800
 
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope:
+              - openid
+              - email
+              - profile
+            redirect-uri: "https://displease-cardigan-silt.ngrok-free.dev/login/oauth2/code/google"
+
   data:
     redis:
       host: localhost
@@ -52,3 +64,11 @@ logging:
   io:
     lettuce:
       core: DEBUG
+
+server:
+  port: 8080
+  forward-headers-strategy: framework
+
+app:
+  frontend:
+    base-url: http://localhost:4200
